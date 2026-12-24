@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agagtmdtlr 포트폴리오</title>
+<meta name="description" content="게임과 3D 아트 포트폴리오">
+<meta property="og:title" content="agagtmdtlr 포트폴리오">
+<meta property="og:description" content="게임과 3D 아트 포트폴리오">
+<meta property="og:image" content="https://agagtmdtlr.github.io/assets/images/sample-arcade.webp">
+<meta name="theme-color" content="#f7c325">
+<link rel="icon" href="assets/images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="module" src="assets/js/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="nav band">
+  <a class="brand" href="./" data-site="name">포트폴리오</a>
+  <nav aria-label="주 메뉴"><a href="./#works">작품</a><a href="./#about">소개</a><a href="./#contact">연락</a></nav>
+</header>
+<main id="content">
+  <section class="hero band">
+    <div class="hero-text">
+      <h1 data-site="headline">게임과 3D 아트를
+만듭니다</h1>
+      <p data-site="intro"></p>
+      <a class="button" href="#works">작품 보기</a>
+      <p class="notice" id="notice" hidden></p>
+    </div>
+    <div class="hero-stage" id="hero-stage"></div>
+  </section>
+
+  <section id="works" class="works band">
+    <div class="wrap">
+      <div class="works-head">
+        <h2>작품</h2>
+        <div class="filters" id="filters" role="group" aria-label="작품 분류"></div>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="about" class="about band">
+    <div class="wrap about-grid">
+      <div>
+        <h2 data-site="about.title"></h2>
+        <div id="about-text"></div>
+      </div>
+      <div>
+        <dl class="skills" id="skills"></dl>
+        <ol class="history" id="history"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contact" class="contact band">
+  <div class="wrap">
+    <h2 data-site="contact.title"></h2>
+    <p data-site="contact.text"></p>
+    <ul class="links" id="contact-links"></ul>
+  </div>
+</footer>
+<noscript><p class="band">작품 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+</body>
+</html>

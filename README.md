@@ -1,0 +1,70 @@
+# 게임 · 3D 아트 포트폴리오
+
+<https://agagtmdtlr.github.io/>
+
+빌드 과정이 없는 정적 사이트입니다. `main`에 올리면 GitHub Pages가 그대로 공개합니다.
+
+## 내용 바꾸기
+
+| 바꿀 것 | 파일 |
+|---|---|
+| 이름, 첫 화면 문구, 소개, 연락처 | `content/site.json` |
+| 작품 | `content/works.json` |
+| 색과 글꼴 | `assets/css/style.css` 맨 위 `:root` |
+| 3D 모델(GLB) | `assets/models/` |
+| 이미지 | `assets/images/` |
+
+`content/site.json`의 `notice`를 빈 문자열로 바꾸면 첫 화면의 "구성 중" 안내가 사라집니다.
+
+## 작품 추가하기
+
+`content/works.json`에 항목을 하나 추가합니다. 적힌 순서대로 화면에 나옵니다. 분류 단추는 `category` 값으로 자동으로 생깁니다.
+
+```json
+{
+  "id": "my-game",
+  "title": "작품 이름",
+  "category": "게임",
+  "year": "2026",
+  "summary": "한두 문장 설명",
+  "color": "#8fd6e8",
+  "cover": "assets/images/my-game.webp",
+  "featured": true,
+  "role": "맡은 역할",
+  "tools": ["Unity", "Blender"],
+  "links": [{ "label": "플레이하기", "url": "https://example.com" }],
+  "media": [],
+  "sections": [{ "title": "내가 한 일", "text": "설명" }]
+}
+```
+
+- `id`는 주소에 쓰입니다. 영문 소문자, 숫자, `-`만 쓰고 겹치지 않게 합니다.
+- `cover`는 16:10 비율이 잘 맞습니다.
+- `featured`가 `true`인 작품은 목록에서 한 줄 전체를 차지합니다.
+
+`media`에는 네 가지를 넣을 수 있습니다.
+
+```json
+{ "type": "model", "src": "assets/models/a.glb", "poster": "assets/images/a.webp", "alt": "설명" }
+{ "type": "image", "src": "assets/images/a.webp", "alt": "설명", "caption": "캡션" }
+{ "type": "video", "src": "assets/videos/a.mp4", "poster": "assets/images/a.webp" }
+{ "type": "youtube", "id": "영상 ID", "alt": "영상 제목" }
+```
+
+## 3D 모델
+
+Blender에서는 **File > Export > glTF 2.0**에서 형식을 **glTF Binary (.glb)**로 고릅니다. Meshopt 압축은 읽을 수 있고 Draco 압축은 읽지 못합니다. 휴대폰에서도 보도록 모델 하나를 10MB 아래로 두는 편이 좋습니다.
+
+뷰어는 완성, 클레이, 와이어, 노멀 보기를 제공하고 삼각형 수를 모델에서 직접 셉니다.
+
+## 내 컴퓨터에서 보기
+
+```sh
+python -m http.server 8000
+```
+
+<http://localhost:8000>을 엽니다. `index.html`을 더블클릭하면 콘텐츠를 불러오지 못합니다.
+
+## 외부 라이브러리
+
+`assets/js/vendor/three.bundle.js`는 [three.js](https://threejs.org/) 0.187.0(MIT)에서 뷰어에 필요한 부분만 묶은 파일입니다.

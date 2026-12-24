@@ -1,0 +1,35 @@
+{
+  "name": "agagtmdtlr",
+  "role": "게임 · 3D 아트",
+  "headline": "게임과 3D 아트를\n만듭니다",
+  "intro": "어떤 작업을 하는 사람인지 한두 문장으로 적는 자리입니다. content/site.json에서 바꿀 수 있어요.",
+  "notice": "구성 중인 템플릿입니다. 작품과 소개는 모두 예시예요.",
+  "hero": {
+    "model": "assets/models/sample-arcade.glb",
+    "poster": "assets/images/sample-arcade.webp",
+    "alt": "빨간색 오락실 게임기 3D 모델"
+  },
+  "about": {
+    "title": "소개",
+    "paragraphs": [
+      "어떤 게임과 3D 작업을 좋아하는지, 무엇을 잘하는지 적는 자리입니다.",
+      "작업할 때 중요하게 생각하는 점이나 지금 찾고 있는 일을 이어서 적어 보세요."
+    ],
+    "skills": [
+      { "group": "3D", "items": ["모델링 도구", "텍스처 도구"] },
+      { "group": "게임 엔진", "items": ["사용하는 엔진"] },
+      { "group": "프로그래밍", "items": ["사용하는 언어"] }
+    ],
+    "history": [
+      { "period": "기간", "title": "경력 또는 학력", "detail": "맡은 일을 한 줄로 적습니다." },
+      { "period": "기간", "title": "참여한 팀이나 프로젝트", "detail": "역할과 결과를 한 줄로 적습니다." }
+    ]
+  },
+  "contact": {
+    "title": "함께 만들고 싶다면",
+    "text": "연락받을 방법을 적는 자리입니다.",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/agagtmdtlr" }
+    ]
+  }
+}

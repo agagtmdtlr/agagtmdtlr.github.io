@@ -1,0 +1,68 @@
+[
+  {
+    "id": "sample-level",
+    "title": "예시 게임 프로젝트",
+    "category": "게임",
+    "year": "연도",
+    "summary": "어떤 게임인지, 무엇을 맡았는지 한두 문장으로 적습니다.",
+    "color": "#8fd6e8",
+    "cover": "assets/images/sample-level.webp",
+    "featured": true,
+    "role": "맡은 역할",
+    "team": "팀 인원",
+    "period": "작업 기간",
+    "tools": ["엔진", "언어", "3D 도구"],
+    "links": [],
+    "media": [
+      { "type": "model", "src": "assets/models/sample-level.glb", "poster": "assets/images/sample-level.webp", "alt": "잔디 블록과 탑이 있는 게임 스테이지 3D 모델", "caption": "드래그해서 돌려 볼 수 있는 3D 모델" },
+      { "type": "image", "src": "assets/images/sample-level-wire.webp", "alt": "게임 스테이지의 와이어프레임", "caption": "와이어프레임" }
+    ],
+    "sections": [
+      { "title": "프로젝트 소개", "text": "장르, 목표, 플레이 방식을 적습니다." },
+      { "title": "내가 한 일", "text": "직접 만든 기능이나 아트를 구체적으로 적습니다." },
+      { "title": "어려웠던 점과 해결", "text": "문제, 시도한 방법, 결과를 차례로 적습니다." }
+    ]
+  },
+  {
+    "id": "sample-house",
+    "title": "예시 환경 아트",
+    "category": "환경",
+    "year": "연도",
+    "summary": "장면의 분위기와 작업 의도를 적습니다.",
+    "color": "#f3a24c",
+    "cover": "assets/images/sample-house.webp",
+    "role": "맡은 역할",
+    "period": "작업 기간",
+    "tools": ["3D 도구", "텍스처 도구"],
+    "links": [],
+    "media": [
+      { "type": "model", "src": "assets/models/sample-house.glb", "poster": "assets/images/sample-house.webp", "alt": "빨간 지붕의 버섯집 3D 모델" },
+      { "type": "image", "src": "assets/images/sample-house-wire.webp", "alt": "버섯집의 와이어프레임", "caption": "와이어프레임" }
+    ],
+    "sections": [
+      { "title": "작업 의도", "text": "참고한 자료와 표현하고 싶었던 분위기를 적습니다." },
+      { "title": "제작 과정", "text": "블록아웃부터 최종 렌더까지의 과정을 적습니다." }
+    ]
+  },
+  {
+    "id": "sample-potion",
+    "title": "예시 소품 모델링",
+    "category": "소품",
+    "year": "연도",
+    "summary": "소품의 용도와 신경 쓴 재질을 적습니다.",
+    "color": "#0f8a86",
+    "cover": "assets/images/sample-potion.webp",
+    "role": "맡은 역할",
+    "period": "작업 기간",
+    "tools": ["3D 도구", "텍스처 도구"],
+    "links": [],
+    "media": [
+      { "type": "model", "src": "assets/models/sample-potion.glb", "poster": "assets/images/sample-potion.webp", "alt": "분홍색 물약이 담긴 유리병 3D 모델" },
+      { "type": "image", "src": "assets/images/sample-potion-wire.webp", "alt": "물약 병의 와이어프레임", "caption": "와이어프레임" }
+    ],
+    "sections": [
+      { "title": "작업 의도", "text": "소품이 쓰이는 게임이나 장면을 적습니다." },
+      { "title": "재질과 최적화", "text": "재질 구성, 폴리곤 수, 텍스처 크기를 적습니다." }
+    ]
+  }
+]
