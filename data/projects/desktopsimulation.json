@@ -4,7 +4,7 @@
   "doc": "프로젝트문서.md",
   "title": "DesktopSimulation",
   "tagline": "평소처럼 키보드를 치면 바탕화면 위 작은 마을에 일거리가 생기는 게임",
-  "cover": null,
+  "cover": "images/cover.jpg",
   "intent": {
     "text": "작은 타일에서 조용히 혼자 노는 캐릭터에서 시작해, 키 입력에 반응하는 여러 일꾼을 넣고, 매일 이어지는 긴 루프로 감정 일기를 더했습니다.",
     "verbatim": false
@@ -54,7 +54,12 @@
       "how": "키보드 훅의 콜백은 입력을 큐에 넣기만 하고, 게임 로직은 다음 Update에서 실행합니다.",
       "why": "콜백이 길어지면 컴퓨터 전체의 키 입력이 늦어질 수 있기 때문입니다.",
       "section": "3.2 창을 선택하지 않아도 키 받기",
-      "image": null
+      "image": {
+        "src": "images/cover.jpg",
+        "w": 1200,
+        "h": 750,
+        "caption": "키 입력에 맞춰 일꾼들이 일하는 마을"
+      }
     },
     {
       "title": "마을과 함께 움직이는 일꾼",
@@ -70,11 +75,41 @@
       "how": "프레임 131장마다 머리와 얼굴의 자리를 기록하고, 손에 든 물건은 맨 앞에 다시 그립니다.",
       "why": "",
       "section": "5.1 스프라이트 프레임에 맞춰 꾸미기",
-      "image": null
+      "image": {
+        "src": "images/customize.jpg",
+        "w": 1200,
+        "h": 750,
+        "caption": "꾸미기 메뉴"
+      }
     }
   ],
   "troubleshooting": [],
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "images/cover.jpg",
+      "w": 1200,
+      "h": 750,
+      "caption": "키 입력에 맞춰 일꾼들이 일하는 마을"
+    },
+    {
+      "src": "images/diary.jpg",
+      "w": 1200,
+      "h": 750,
+      "caption": "일기장 위를 돌아다니는 일꾼들"
+    },
+    {
+      "src": "images/titles.jpg",
+      "w": 1200,
+      "h": 750,
+      "caption": "칭호 메뉴"
+    },
+    {
+      "src": "images/customize.jpg",
+      "w": 1200,
+      "h": 750,
+      "caption": "꾸미기 메뉴"
+    }
+  ],
   "retro": {
     "achieved": [],
     "regrets": [],
@@ -153,7 +188,18 @@
             "verbatim": true
           }
         ],
-        "visuals": []
+        "visuals": [
+          {
+            "kind": "image",
+            "src": "images/cover.jpg",
+            "w": 1200,
+            "h": 750,
+            "caption": {
+              "text": "키 입력에 맞춰 일꾼들이 일하는 마을",
+              "verbatim": true
+            }
+          }
+        ]
       },
       {
         "key": "steps",
@@ -236,6 +282,129 @@
             "kind": "table",
             "n": 1,
             "fp": "기능|하는 일"
+          }
+        ]
+      },
+      {
+        "key": "diary",
+        "chapter": "overview",
+        "layout": "full",
+        "tab": "기능",
+        "title": {
+          "text": "2.4 감정 일기 화면",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "자물쇠가 잠긴 동안에는 일꾼들이 일기장 위를 돌아다니고, 열면 제자리에 서서 감정을 고르게 해 줍니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "2. 하던 일에 맞춰 움직이는 마을",
+          "2.4 감정 일기 화면"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "image",
+            "src": "images/diary.jpg",
+            "w": 1200,
+            "h": 750,
+            "caption": {
+              "text": "일기장 위를 돌아다니는 일꾼들",
+              "verbatim": true
+            }
+          },
+          {
+            "kind": "image",
+            "src": "images/emoji.jpg",
+            "w": 1200,
+            "h": 750,
+            "caption": {
+              "text": "말풍선에 넣을 감정 고르기",
+              "verbatim": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "titles",
+        "chapter": "overview",
+        "layout": "full",
+        "tab": "기능",
+        "title": {
+          "text": "2.5 칭호와 꾸미기 화면",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "칭호 메뉴는 얻은 칭호와 남은 칭호의 진행도를 함께 보여 주고, 꾸미기 메뉴의 잠긴 아이템은 칭호로 엽니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "2. 하던 일에 맞춰 움직이는 마을",
+          "2.5 칭호와 꾸미기 화면"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "image",
+            "src": "images/titles.jpg",
+            "w": 1200,
+            "h": 750,
+            "caption": {
+              "text": "칭호 메뉴",
+              "verbatim": true
+            }
+          },
+          {
+            "kind": "image",
+            "src": "images/customize.jpg",
+            "w": 1200,
+            "h": 750,
+            "caption": {
+              "text": "꾸미기 메뉴",
+              "verbatim": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "menu",
+        "chapter": "overview",
+        "layout": "full",
+        "tab": "기능",
+        "title": {
+          "text": "2.6 하단 메뉴와 설정 화면",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "하단 메뉴에는 켠 일수, 오늘 나온 일꾼 수, 타이머, 장착한 칭호가 나란히 있습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "2. 하던 일에 맞춰 움직이는 마을",
+          "2.6 하단 메뉴와 설정 화면"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "image",
+            "src": "images/bar.jpg",
+            "w": 1200,
+            "h": 190,
+            "caption": {
+              "text": "하단 메뉴",
+              "verbatim": true
+            }
+          },
+          {
+            "kind": "image",
+            "src": "images/settings.jpg",
+            "w": 1200,
+            "h": 750,
+            "caption": {
+              "text": "설정",
+              "verbatim": true
+            }
           }
         ]
       },

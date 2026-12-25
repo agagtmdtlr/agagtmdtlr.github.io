@@ -144,6 +144,7 @@ a { color: inherit; text-underline-offset: 4px; }
 .notes section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 10px 32px; }
 .notes h2 { font-size: 30px; }
 .notes p { white-space: pre-line; }
+.note-body .media { margin-top: 22px; gap: 24px; }
 
 .work-appendix { margin-top: 56px; border: 2px solid var(--ink); border-radius: 10px; background: var(--panel); }
 .work-appendix > summary { cursor: pointer; padding: 18px 22px; font: 24px/1.2 var(--title); list-style-position: inside; }

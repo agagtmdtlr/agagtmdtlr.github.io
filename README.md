@@ -47,9 +47,11 @@
 ```json
 { "type": "model", "src": "assets/models/a.glb", "poster": "assets/images/a.webp", "alt": "설명" }
 { "type": "image", "src": "assets/images/a.webp", "alt": "설명", "caption": "캡션" }
-{ "type": "video", "src": "assets/videos/a.mp4", "poster": "assets/images/a.webp" }
+{ "type": "video", "src": "assets/videos/a.mp4", "poster": "assets/images/a.webp", "loop": true }
 { "type": "youtube", "id": "영상 ID", "alt": "영상 제목" }
 ```
+
+영상의 `loop`는 선택입니다. `true`면 소리 없이 자동으로 되풀이합니다. `sections`의 항목에도 같은 모양의 `media`를 넣으면 그 설명 아래에 나옵니다.
 
 아래 항목은 선택입니다. 적은 것만 화면에 나옵니다. 실제 예시는 `works.json`의 `slopblog`입니다.
 

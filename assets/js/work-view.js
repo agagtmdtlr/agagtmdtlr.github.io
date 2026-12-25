@@ -1,13 +1,19 @@
 import { el, externalLink } from './common.js';
 import { createViewer } from './viewer.js';
 
+// loop 영상은 소리 없이 되풀이합니다. 움직임 줄이기를 켠 사람에게는 직접 재생할 때까지 멈춰 둡니다.
+function loopProps(item) {
+  if (!item.loop) return {};
+  return { loop: true, muted: true, autoplay: !matchMedia('(prefers-reduced-motion: reduce)').matches };
+}
+
 function media(item, work) {
   const caption = item.caption && el('figcaption', {}, item.caption);
   switch (item.type) {
     case 'model':
       return el('figure', {}, createViewer({ ...item, color: work.color }), caption);
     case 'video':
-      return el('figure', {}, el('video', { src: item.src, poster: item.poster && item.poster, controls: true, playsInline: true, preload: 'metadata' }), caption);
+      return el('figure', {}, el('video', { src: item.src, poster: item.poster, 'aria-label': item.alt, controls: true, playsInline: true, preload: 'metadata', ...loopProps(item) }), caption);
     case 'youtube':
       return el('figure', {}, el('iframe', { src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.id)}`, title: item.alt ?? work.title, loading: 'lazy', allow: 'fullscreen; picture-in-picture', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' }), caption);
     default:
@@ -153,7 +159,10 @@ export function renderWork(root, work, next) {
       el('div', { class: 'media' }, (work.media ?? []).map((m) => media(m, work))),
       renderArchitecture(work.architecture),
       work.sections?.length ? el('div', { class: 'notes' }, work.sections.map((s) =>
-        el('section', {}, el('h2', {}, s.title), el('p', {}, s.text)))) : null,
+        el('section', {}, el('h2', {}, s.title),
+          el('div', { class: 'note-body' },
+            el('p', {}, s.text),
+            s.media?.length ? el('div', { class: 'media' }, s.media.map((m) => media(m, work))) : null)))) : null,
       renderAppendix(work.workflow, work.timeline),
       el('nav', { class: 'next', 'aria-label': '다른 작품' },
         el('a', { href: './#works' }, '작품 목록'),
