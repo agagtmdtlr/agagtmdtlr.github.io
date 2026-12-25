@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 2,
+  "id": "slopblog",
+  "doc": "프로젝트문서.md",
+  "title": "SlopBlog",
+  "tagline": "직접 작성한 WebGPU 3D 씬 쇼케이스이자 렌더링·물리 실험실",
+  "cover": "images/spheres.jpg",
+  "intent": {
+    "text": "그래픽스 작업을 글이 아니라 직접 플레이하는 공간으로 보여 줍니다.",
+    "verbatim": true
+  },
+  "team": {
+    "type": "solo",
+    "size": "1인",
+    "role": "1인 개발 (설계 · 구현 · CI)"
+  },
+  "meta": [
+    {
+      "label": "분류",
+      "value": "그래픽스 · 웹엔진"
+    },
+    {
+      "label": "기간",
+      "value": "2026.11 ~ 진행 중"
+    },
+    {
+      "label": "환경",
+      "value": "WebGPU, WGSL, TypeScript, Vite, Rapier3D"
+    }
+  ],
+  "tags": [
+    "WebGPU",
+    "WGSL",
+    "TypeScript",
+    "Rapier3D",
+    "성능 최적화"
+  ],
+  "links": {
+    "github": "https://github.com/agagtmdtlr/SlopBlog",
+    "video": "",
+    "extra": [
+      {
+        "label": "Live Demo",
+        "url": "https://agagtmdtlr.github.io/SlopBlog/"
+      }
+    ]
+  },
+  "highlights": [
+    {
+      "title": "세 층으로 나눈 렌더러",
+      "what": "콘텐츠는 GPU를 직접 만지지 않고 장면 데이터만 만듭니다. 장치를 잃었다가 다시 얻어도 장면은 이어서 그려집니다.",
+      "how": "scene 데이터를 render 층이 읽어 gpu 층의 자원으로 바꿉니다.",
+      "why": "",
+      "section": "2.1 그리는 층 나누기",
+      "image": null
+    },
+    {
+      "title": "three.js 대신 WebGPU 직접 구현",
+      "what": "메인 페이지가 받는 코드가 560.4KB에서 307.2KB로 45% 줄었습니다(gzip).",
+      "how": "three.js를 걷어 내고 렌더 패스와 자원을 직접 다룹니다.",
+      "why": "커스텀 WGSL 렌더 패스와 리소스 수명을 직접 정하기 위해서입니다.",
+      "section": "3.2 결과",
+      "image": null
+    },
+    {
+      "title": "휴대폰 프레임 저하 해결",
+      "what": "매 프레임 다시 그리던 가림 그림을 GPU 렌더 타깃으로 옮기고 초당 12번까지만 갱신합니다.",
+      "how": "프로파일러로 구간을 나누고 하나씩 끄며 원인을 찾았습니다.",
+      "why": "겉모습을 깎지 않고 일을 GPU로 옮기는 길을 골랐습니다.",
+      "section": "4.1 문제와 해결",
+      "image": null
+    }
+  ],
+  "troubleshooting": [
+    {
+      "title": "휴대폰에서 느려진 메인 페이지",
+      "problem": "휴대폰에서 메인 페이지의 프레임이 느려졌습니다.",
+      "cause": "창빛을 가리는 1024² 캔버스를 매 프레임 흐리게 다시 그리고, 4MB 텍스처를 통째로 GPU에 올렸습니다.",
+      "solution": "512² GPU 렌더 타깃에서 그리고, 다시 그리는 횟수를 초당 12번까지로 제한했습니다.",
+      "result": "휴대폰에서 다시 재니 프레임 시간이 크게 줄었습니다. 가끔 튀는 프레임은 남았습니다.",
+      "lesson": "",
+      "section": "4.1 문제와 해결"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "images/spheres.jpg",
+      "w": 900,
+      "h": 600,
+      "caption": "크고 작은 구와 도형이 떠 있는 구체 들판"
+    }
+  ],
+  "retro": {
+    "achieved": [],
+    "regrets": [],
+    "plans": [],
+    "section": ""
+  },
+  "deck": {
+    "chapters": [
+      {
+        "key": "overview",
+        "title": "개요",
+        "sectionPath": [
+          "1. 개요"
+        ]
+      },
+      {
+        "key": "structure",
+        "title": "구조",
+        "sectionPath": [
+          "2. 구조"
+        ]
+      },
+      {
+        "key": "webgpu",
+        "title": "three.js를 걷어 내고 WebGPU로 직접 그리기",
+        "sectionPath": [
+          "3. three.js를 걷어 내고 WebGPU로 직접 그리기"
+        ]
+      },
+      {
+        "key": "mobile",
+        "title": "휴대폰에서 느려진 메인 페이지 고치기",
+        "sectionPath": [
+          "4. 휴대폰에서 느려진 메인 페이지 고치기"
+        ]
+      },
+      {
+        "key": "ai",
+        "title": "AI와 일한 방식",
+        "sectionPath": [
+          "5. AI와 일한 방식"
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "key": "what",
+        "chapter": "overview",
+        "layout": "overview",
+        "tab": "개요",
+        "title": {
+          "text": "1. 개요",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "브라우저에서 바로 실행되는 WebGPU 기반 3D 실험실입니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "1. 개요"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "그래픽스 작업을 글이 아니라 직접 플레이하는 공간으로 보여 줍니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "메인 페이지에서 3D 씬을 고르면 그 씬의 코드만 내려받아 실행합니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "2026년 12월 25일 기준으로 씬 8개를 공개했습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "image",
+            "src": "images/spheres.jpg",
+            "w": 900,
+            "h": 600,
+            "caption": {
+              "text": "크고 작은 구와 도형이 떠 있는 구체 들판",
+              "verbatim": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "layers",
+        "chapter": "structure",
+        "layout": "full",
+        "tab": "구조",
+        "title": {
+          "text": "2.1 그리는 층 나누기",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "콘텐츠는 GPU를 직접 만지지 않고 장면 데이터만 만듭니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "2. 구조",
+          "2.1 그리는 층 나누기"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "장면 객체는 바뀐 횟수만 올리고, render 층이 그 수를 보고 GPU 자원을 만들거나 다시 올립니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "그래서 GPU 장치를 잃었다가 다시 얻어도 장면은 이어서 그려집니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "mermaid",
+            "n": 1,
+            "fp": "flowchart LR"
+          }
+        ]
+      },
+      {
+        "key": "boundary",
+        "chapter": "structure",
+        "layout": "overview",
+        "tab": "구조",
+        "title": {
+          "text": "2.2 씬끼리 얽히지 않게 하기",
+          "verbatim": true
+        },
+        "lead": null,
+        "sectionPath": [
+          "2. 구조",
+          "2.2 씬끼리 얽히지 않게 하기"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "씬은 콘텐츠별 독립 폴더(`src/content/*`)에 두고, 씬 사이 연결은 정해진 창구(`src/lib/linkMap/index.ts`)로만 합니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "이 경계는 계층 테스트(`src/layers.test.ts`)가 검사합니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "용량이 큰 그림과 모델은 Cloudflare R2에 두고 `assets/manifest.json`으로 부릅니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": []
+      },
+      {
+        "key": "choice",
+        "chapter": "webgpu",
+        "layout": "full",
+        "tab": "선택",
+        "title": {
+          "text": "3.1 고민과 선택",
+          "verbatim": true
+        },
+        "lead": null,
+        "sectionPath": [
+          "3. three.js를 걷어 내고 WebGPU로 직접 그리기",
+          "3.1 고민과 선택"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "방법|판단"
+          }
+        ]
+      },
+      {
+        "key": "size",
+        "chapter": "webgpu",
+        "layout": "full",
+        "tab": "결과",
+        "title": {
+          "text": "3.2 결과",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "메인 페이지가 받는 코드가 45% 줄었습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "3. three.js를 걷어 내고 WebGPU로 직접 그리기",
+          "3.2 결과"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "페이지|three.js 사용|WebGPU 직접 구현"
+          }
+        ]
+      },
+      {
+        "key": "problem",
+        "chapter": "mobile",
+        "layout": "problem",
+        "tab": "문제 해결",
+        "title": {
+          "text": "4.1 문제와 해결",
+          "verbatim": true
+        },
+        "lead": null,
+        "sectionPath": [
+          "4. 휴대폰에서 느려진 메인 페이지 고치기",
+          "4.1 문제와 해결"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "단계|내용"
+          }
+        ]
+      },
+      {
+        "key": "method",
+        "chapter": "mobile",
+        "layout": "overview",
+        "tab": "문제 해결",
+        "title": {
+          "text": "4.2 원인을 찾은 방법",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "짐작으로 고치지 않고 재고, 쪼개고, 끄고, 옮기고, 다시 쟀습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "4. 휴대폰에서 느려진 메인 페이지 고치기",
+          "4.2 원인을 찾은 방법"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "프로파일러로 CPU 시간을 GPU 대기, 갱신, 그리기 명령 보내기로 나눠 쟀습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "큰 구간을 더 잘게 나누고, 구간을 하나씩 끄며 프레임 시간이 돌아오는지 봤습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "나뭇가지와 커튼을 함께 꺼야만 정상으로 돌아왔습니다. 둘이 같은 가림 그림을 매 프레임 다시 그리게 하고 있었습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": []
+      },
+      {
+        "key": "ai-work",
+        "chapter": "ai",
+        "layout": "full",
+        "tab": "",
+        "title": {
+          "text": "5. AI와 일한 방식",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "반복 구현과 초안 작업은 AI 에이전트에 맡기고, 모듈 경계와 화면 확인, 자동 검사 통과 여부는 직접 정하고 확인합니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "5. AI와 일한 방식"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "맡긴 일|직접 정하고 확인한 일"
+          }
+        ]
+      }
+    ]
+  }
+}

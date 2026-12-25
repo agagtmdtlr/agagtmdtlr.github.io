@@ -1,0 +1,23 @@
+/* 테마 (theme/theme.css): 포트폴리오 페이지, 슬라이드, 상세 문서가 마지막에 싣는 파일
+   첫 화면(assets/css/style.css)의 빨강과 먹색을 흰 바탕에 맞춘 값입니다. 색은 여기서 바꿉니다. */
+:root {
+  --t-scheme: light;
+  --t-bg: #FFFFFF;
+  --t-surface: #F7F4F0;
+  --t-ink: #201715;
+  --t-body: #3F3430;
+  --t-muted: #5B4D48;
+  --t-line: #D9D1CC;
+  --t-line-2: #A89B94;
+  --t-accent: #C92A19;
+  --t-accent-2: #C92A19;
+  --t-accent-3: #C92A19;
+  --t-radius: 10px;
+  --t-pill: 8px;
+  --t-shadow: rgb(20 22 30 / .16);
+  --t-grad: linear-gradient(var(--accent-ink), var(--accent-ink));
+  --t-badge: var(--accent-fill);
+  --t-glow: 0;
+  --t-mark: 0;
+  --t-diagram: #F7F4F0;
+}
