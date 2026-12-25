@@ -18,7 +18,7 @@
 
 ## 작품 추가하기
 
-`content/works.json`에 항목을 하나 추가합니다. 첫 화면에서는 앞의 두 작품이 전투 장면의 마법사 지점과 궁수 지점에 나오고, 셋째부터는 전투 장면 아래에 카드로 나옵니다.
+`content/works.json`에 항목을 하나 추가합니다. 적힌 순서대로 화면에 나옵니다. 분류 단추는 `category` 값으로 자동으로 생깁니다.
 
 ```json
 {
@@ -29,6 +29,7 @@
   "summary": "한두 문장 설명",
   "color": "#8fd6e8",
   "cover": "assets/images/my-game.webp",
+  "featured": true,
   "role": "맡은 역할",
   "tools": ["Unity", "Blender"],
   "links": [{ "label": "플레이하기", "url": "https://example.com" }],
@@ -39,7 +40,8 @@
 
 - `id`는 주소에 쓰입니다. 영문 소문자, 숫자, `-`만 쓰고 겹치지 않게 합니다.
 - `cover`는 16:10 비율이 잘 맞습니다. 그림이 아직 없으면 `cover`를 빼고 `coverText`에 짧은 글을 적으면 카드에 그 글이 나옵니다.
-- `hidden`이 `true`인 작품은 첫 화면과 "다음 작품"에 나오지 않습니다. 주소를 알면 열 수 있습니다. 예시 작품 셋이 이렇게 숨겨져 있습니다.
+- `featured`가 `true`인 작품은 목록에서 한 줄 전체를 차지합니다.
+- `hidden`이 `true`인 작품은 첫 화면과 "다음 작품"에 나오지 않습니다. 주소를 알면 열 수 있습니다. 예시 작품 셋이 이렇게 숨겨져 있습니다. 첫 화면 작품이 4개보다 적으면 분류 단추도 숨습니다.
 
 `media`에는 네 가지를 넣을 수 있습니다.
 
@@ -64,25 +66,9 @@
 | `workflow`, `timeline` | 접어 둔 작업 프로세스와 개발 타임라인 |
 | `portfolioId` | 작품 상세 위쪽의 슬라이드와 상세 문서 단추. 값은 `data/projects/`의 파일 이름 |
 
-## 첫 화면 전투 장면
+첫 화면 지표는 `content/site.json`의 `metrics`입니다. 비우면 그 칸이 사라집니다.
 
-스크롤 위치가 곧 전투의 시간입니다. 카메라는 아래 지점마다 멈추고, 그동안 캐릭터는 공격 순간에 아주 느리게 움직입니다.
-
-| 지점 | 카메라 | 글 | 글을 바꿀 곳 |
-|---|---|---|---|
-| 0 | 보스에게 달려가는 셋의 뒤 | 이름, 직함, 소개 한 줄 | `site.json` |
-| 1 | 마법사 숄더 샷 | 첫 번째 작품 | `works.json` |
-| 2 | 궁수 옆 | 두 번째 작품 | `works.json` |
-| 3 | 뛰어오른 전사 옆 | 기술, 지표 | `site.json`의 `about.skills`, `metrics` |
-| 4 | 보스 정면 | 소개 | `site.json`의 `about` |
-| 5 | 보스 숄더 샷 | 이력 | `site.json`의 `about` |
-| 6 | 전원이 달려드는 와이드 샷 | 연락 | `site.json` |
-
-`about`의 문단은 `{ "lead": "굵은 첫 줄", "text": "설명" }`으로 적습니다. `metrics`를 비우면 지표 칸이 사라집니다.
-
-연출은 `assets/js/battle.js` 위쪽 표에서 바꿉니다. `LINES`는 테두리 색, `MOODS`는 지점별 배경색, `PATHS`는 이동 경로, `ACTS`는 동작, `SHOTS`는 카메라입니다. 캐릭터 모델은 `assets/models/battle-*.glb`입니다. 다른 모델로 바꾸려면 뼈대와 동작 이름도 `ACTS`에 맞춰야 합니다.
-
-"움직임 끄기" 단추를 누르거나, 기기에서 움직임 줄이기를 켰거나, WebGL2가 없으면 `assets/images/battle-poster.jpg`와 글만 있는 페이지로 나옵니다. 테두리 색이나 첫 장면을 바꾸면 이 그림도 다시 찍습니다.
+첫 화면 큰 그림은 `content/site.json`의 `hero`입니다. `image`에 그림을 적으면 그림이, `model`에 GLB를 적으면 돌려 보는 3D 뷰어가 나옵니다. `link`는 그림 위 단추입니다. `about`의 문단은 `{ "lead": "굵은 첫 줄", "text": "설명" }`으로 적습니다.
 
 ## 3D 모델
 
@@ -143,6 +129,4 @@ SlopBlog 장면 그림은 SlopBlog 저장소의 `npm run shot -- --set <값>=<�
 
 ## 외부 라이브러리
 
-`assets/js/vendor/three.bundle.js`는 [three.js](https://threejs.org/) 0.187.0(MIT)에서 뷰어와 전투 장면에 필요한 부분만 묶은 파일입니다.
-
-`assets/models/battle-*.glb`는 Kay Lousberg의 [KayKit](https://kaylousberg.com/) Adventurers와 Skeletons 팩(CC0)에서 필요한 동작만 남기고 압축한 파일입니다.
+`assets/js/vendor/three.bundle.js`는 [three.js](https://threejs.org/) 0.187.0(MIT)에서 뷰어에 필요한 부분만 묶은 파일입니다.
