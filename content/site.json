@@ -9,11 +9,6 @@
     { "label": "공개한 3D 씬", "value": "8개", "context": "모두 SlopBlog" },
     { "label": "PR 자동 검사", "value": "5단계", "context": "통과하면 자동 배포" }
   ],
-  "hero": {
-    "image": "assets/images/slopblog-room.webp",
-    "alt": "해 질 녘 창가 책상에 모니터와 소품이 놓인 SlopBlog의 3D 방",
-    "link": { "label": "3D 방 직접 움직여 보기", "url": "https://agagtmdtlr.github.io/SlopBlog/" }
-  },
   "about": {
     "title": "소개",
     "paragraphs": [
