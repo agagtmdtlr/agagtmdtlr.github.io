@@ -139,6 +139,14 @@ function docLinks(id) {
   ];
 }
 
+// 설명을 글(text) 대신 이유, 방법, 결과로 나누거나 짧은 항목(points)으로 적은 경우에 씁니다.
+function renderReason(section) {
+  const rows = [['왜', section.why], ['어떻게', section.how], ['결과', section.result],
+    ...(section.points ?? []).map((p) => [p.label, p.text])].filter(([, text]) => text);
+  if (!rows.length) return null;
+  return el('dl', { class: 'reason' }, rows.map(([label, text]) => el('div', {}, el('dt', {}, label), el('dd', {}, text))));
+}
+
 // 작품 상세 화면을 root 안에 그립니다.
 export function renderWork(root, work, next) {
   const facts = [
@@ -161,7 +169,8 @@ export function renderWork(root, work, next) {
       work.sections?.length ? el('div', { class: 'notes' }, work.sections.map((s) =>
         el('section', {}, el('h2', {}, s.title),
           el('div', { class: 'note-body' },
-            el('p', {}, s.text),
+            s.text && el('p', {}, s.text),
+            renderReason(s),
             s.media?.length ? el('div', { class: 'media' }, s.media.map((m) => media(m, work))) : null)))) : null,
       renderAppendix(work.workflow, work.timeline),
       el('nav', { class: 'next', 'aria-label': '다른 작품' },

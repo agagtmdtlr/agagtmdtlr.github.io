@@ -144,6 +144,10 @@ a { color: inherit; text-underline-offset: 4px; }
 .notes section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 10px 32px; }
 .notes h2 { font-size: 30px; }
 .notes p { white-space: pre-line; }
+.reason { display: grid; gap: 12px; margin: 0; }
+.reason div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 16px; }
+.reason dt { font-weight: 600; color: var(--accent); }
+.reason dd { margin: 0; }
 .note-body .media { margin-top: 22px; gap: 24px; }
 
 .work-appendix { margin-top: 56px; border: 2px solid var(--ink); border-radius: 10px; background: var(--panel); }
