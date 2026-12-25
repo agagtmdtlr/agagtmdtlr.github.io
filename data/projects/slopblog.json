@@ -58,7 +58,7 @@
       "title": "three.js 대신 WebGPU 직접 구현",
       "what": "메인 페이지가 받는 코드가 560.4KB에서 307.2KB로 45% 줄었습니다(gzip).",
       "how": "three.js를 걷어 내고 렌더 패스와 자원을 직접 다룹니다.",
-      "why": "커스텀 WGSL 렌더 패스와 리소스 수명을 직접 정하기 위해서입니다.",
+      "why": "파이프라인과 렌더 단계를 직접 제어하기 위해서입니다.",
       "section": "3.2 결과",
       "image": null
     },
@@ -260,12 +260,21 @@
           "text": "3.1 고민과 선택",
           "verbatim": true
         },
-        "lead": null,
+        "lead": {
+          "text": "WebGPU로 옮겨 컴퓨트 셰이더를 쓸 수 있는 기반을 만들었습니다.",
+          "verbatim": true
+        },
         "sectionPath": [
           "3. three.js를 걷어 내고 WebGPU로 직접 그리기",
           "3.1 고민과 선택"
         ],
-        "points": [],
+        "points": [
+          {
+            "label": "",
+            "text": "이후 파이프라인과 렌더 단계를 직접 제어하려고 three.js를 걷어 냈고, 그 위에 벡터 필드 파티클 시뮬레이션을 컴퓨트로 구현했습니다.",
+            "verbatim": true
+          }
+        ],
         "visuals": [
           {
             "kind": "table",
