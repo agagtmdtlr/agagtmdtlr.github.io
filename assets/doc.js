@@ -155,6 +155,41 @@
       w.setAttribute('role', 'region'); w.tabIndex = 0; w.setAttribute('aria-label', `표 ${++nTable}`);
       tb.replaceWith(w); w.appendChild(tb);
     });
+    // ⑥-a A/B 비교 슬라이더: 한 문단에 그림 둘이 `![A: 끈 모습](a.webp)![B: 켠 모습](b.webp)` 꼴로 오면(alt가 "A:"·"B:"로 시작)
+    //      두 그림을 겹쳐 놓고 가운데 줄을 좌우로 밀어 비교(포인터·키보드). 마크다운 원문은 그냥 그림 둘로 읽힘
+    doc.querySelectorAll('p').forEach((para) => {
+      const kids = [...para.childNodes].filter((n) => !(n.nodeType === 3 && !n.textContent.trim()));
+      if (kids.length !== 2 || !kids.every((n) => n.nodeType === 1 && n.tagName === 'IMG')) return;
+      const [a, b] = kids;
+      const la = /^\s*A\s*[:：]\s*(.*)$/.exec(a.alt), lb = /^\s*B\s*[:：]\s*(.*)$/.exec(b.alt);
+      if (!la || !lb) return;
+      a.alt = la[1]; b.alt = lb[1];
+      const fig = document.createElement('figure');
+      fig.className = 'pf-figure pf-compare';
+      fig.innerHTML = '<div class="pf-compare-stage"></div><figcaption></figcaption>';
+      const stage = fig.firstChild;
+      b.classList.add('pf-compare-b'); a.classList.add('pf-compare-a');
+      const mk = (cls, txt) => { const e = document.createElement('span'); e.className = `pf-compare-tag ${cls}`; e.textContent = txt; e.setAttribute('aria-hidden', 'true'); return e; };
+      const bar = document.createElement('span'); bar.className = 'pf-compare-bar'; bar.setAttribute('aria-hidden', 'true');
+      const range = document.createElement('input');
+      Object.assign(range, { type: 'range', min: 0, max: 100, step: 1, value: 50 });
+      range.className = 'pf-compare-range';
+      range.setAttribute('aria-label', `비교 슬라이더: 왼쪽 ${a.alt}, 오른쪽 ${b.alt}`);
+      stage.append(b, a, mk('l', a.alt), mk('r', b.alt), bar, range);
+      const set = (v) => { const x = Math.min(100, Math.max(0, v)); stage.style.setProperty('--pos', `${x}%`); range.value = x; };
+      set(50);
+      range.addEventListener('input', () => set(+range.value));
+      const fromPointer = (e) => { const r = stage.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
+      stage.addEventListener('pointerdown', (e) => { stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); fromPointer(e); });
+      stage.addEventListener('pointermove', (e) => { if (stage.classList.contains('drag')) fromPointer(e); });
+      const end = () => stage.classList.remove('drag');
+      stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+      const fit = () => { if (b.naturalWidth) stage.style.aspectRatio = `${b.naturalWidth} / ${b.naturalHeight}`; };
+      b.addEventListener('load', fit); fit();
+      fig.lastChild.textContent = `← ${la[1]}  |  ${lb[1]} →`;
+      para.replaceWith(fig);
+    });
+
     doc.querySelectorAll('p').forEach((para) => {
       const kids = [...para.childNodes].filter((n) => !(n.nodeType === 3 && !n.textContent.trim()));
       const only = kids.length === 1 && kids[0].nodeType === 1 ? kids[0] : null;
@@ -260,7 +295,7 @@
     // ⑪ 이미지 크게 보기, 다이어그램 크게 보기(같은 페이지 dialog)
     doc.addEventListener('click', (e) => {
       const img = e.target.closest('img');
-      if (img && !img.closest('a')) return zoom({ src: img.currentSrc || img.src, caption: img.alt });
+      if (img && !img.closest('a, .pf-compare')) return zoom({ src: img.currentSrc || img.src, caption: img.alt });
       const zb = e.target.closest('.mmd-zoom');
       if (zb) { const svg = zb.closest('.mmd').querySelector('.mermaid svg'); if (svg) zoom({ svg, caption: zb.closest('.mmd').dataset.label }); }
     });

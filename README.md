@@ -95,6 +95,16 @@ python -m http.server 8000
 | 세 페이지의 색 | `theme/theme.css` |
 | 버튼과 절 이름 | `theme/strings.tsv`의 "내 문구" 칸 |
 
+### A/B 비교 슬라이더
+
+프로젝트 문서(`src/<프로젝트>/*.md`)에서 한 문단에 그림 둘을 붙여 쓰고, 첫 그림의 alt를 `A:`, 둘째를 `B:`로 시작하면 두 그림을 겹쳐 가운데 줄을 좌우로 밀어 보는 비교 그림이 됩니다. 두 그림은 같은 크기여야 합니다. 마크다운 원문으로는 그림 둘로 읽힙니다.
+
+```md
+![A: 노을 창빛 끔](images/slopblog-sun-off.webp)![B: 노을 창빛 켬](images/slopblog-sun-on.webp)
+```
+
+SlopBlog 장면 그림은 SlopBlog 저장소의 `npm run shot -- --set <값>=<값>`으로 같은 카메라·시각에서 값만 바꿔 찍은 것입니다 (`windowSun.intensity=0`, `curtain.weave=0`).
+
 표와 주소의 `slopblog` 자리에 `desktopsimulation`을 넣으면 DesktopSimulation 문서입니다. 새 프로젝트는 `src/`와 `data/projects/`에 파일을 만들고 `data/portfolio.json`의 `projects`에 이름을 더합니다.
 
 프로젝트 문서의 제목이나 표 머리를 바꾸면 `data/projects/slopblog.json`의 `sectionPath`와 `fp`도 같이 바꿔야 슬라이드가 그 부분을 찾습니다.
