@@ -1,16 +1,35 @@
-import { el, fillSite, load, showError } from './common.js';
+import { el, externalLink, fillSite, load, showError } from './common.js';
 import { createViewer } from './viewer.js';
 
 const grid = document.getElementById('grid');
 
+function showMetrics(metrics) {
+  const container = document.getElementById('hero-metrics');
+  if (!container) return;
+  const list = Array.isArray(metrics) ? metrics.filter((m) => m?.label && m?.value) : [];
+  container.replaceChildren(...list.map((m) =>
+    el('div', {},
+      el('dt', {}, m.label),
+      el('dd', {},
+        el('strong', {}, m.value),
+        m.context ? el('span', {}, m.context) : null))));
+  container.hidden = list.length === 0;
+}
+
 function card(work, wide) {
   const meta = [work.category, work.year, ...(work.tools ?? [])].filter(Boolean).join(' · ');
-  return el('a', { class: wide ? 'card wide' : 'card', href: `work.html?id=${encodeURIComponent(work.id)}` },
-    el('figure', { style: `--card:${work.color ?? '#eee'}` },
-      el('img', { src: work.cover, alt: '', loading: 'lazy', width: 1600, height: 1000 })),
-    el('h3', {}, work.title),
-    el('p', {}, work.summary),
-    el('p', { class: 'meta' }, meta));
+  const summary = work.hook ?? work.summary;
+  const links = work.links?.length
+    ? el('div', { class: 'card-links' }, work.links.map((link) => externalLink(link, 'card-ext')))
+    : null;
+  return el('article', { class: wide ? 'card wide' : 'card' },
+    el('a', { class: 'card-link', href: `work.html?id=${encodeURIComponent(work.id)}` },
+      el('figure', { style: `--card:${work.color ?? '#eee'}` },
+        el('img', { src: work.cover, alt: '', loading: 'lazy', width: 1600, height: 1000 })),
+      el('h3', {}, work.title),
+      el('p', {}, summary),
+      el('p', { class: 'meta' }, meta)),
+    links);
 }
 
 function showWorks(works) {
@@ -47,6 +66,7 @@ try {
   const [site, works] = await Promise.all([load('site'), load('works')]);
   document.title = `${site.name} 포트폴리오`;
   fillSite(site);
+  showMetrics(site.metrics);
   const notice = document.getElementById('notice');
   notice.textContent = site.notice ?? '';
   notice.hidden = !site.notice;
