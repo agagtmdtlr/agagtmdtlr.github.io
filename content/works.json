@@ -31,7 +31,7 @@
     "architecture": {
       "chosen": "콘텐츠별 독립 폴더(src/content/*)와 linkMap 경계(src/lib/linkMap/index.ts), Vitest 계층 테스트(src/layers.test.ts)로 씬 간 직접 import를 차단하고, 대용량 에셋은 Cloudflare R2와 assets/manifest.json으로 분리했습니다.",
       "rejected": [
-        { "option": "Three.js 유지", "reason": "커스텀 WGSL 렌더 패스 및 리소스 수명 제어를 위해 WebGPU 직접 구현으로 전환" },
+        { "option": "Three.js 유지", "reason": "WebGPU로 옮겨 컴퓨트 셰이더를 쓸 수 있는 기반을 만들었습니다. 이후 파이프라인과 렌더 단계를 직접 제어하려고 three.js를 걷어 냈고, 그 위에 벡터 필드 파티클 시뮬레이션을 컴퓨트로 구현했습니다." },
         { "option": "정적 Markdown 블로그 프레임워크", "reason": "실시간 3D 인터랙션과 R2 에셋 해시 검증 파이프라인에 불필요한 추상화" }
       ],
       "bottlenecks": [
@@ -57,7 +57,7 @@
           "issue": "메인 페이지가 받는 코드가 큼",
           "before": "gzip 560.4KB (three.js 사용)",
           "after": "gzip 307.2KB (WebGPU 직접 구현)",
-          "fix": "WebGPU 포팅으로 three.js 제거"
+          "fix": "three.js를 걷어 내고 직접 구현"
         }
       ]
     },
