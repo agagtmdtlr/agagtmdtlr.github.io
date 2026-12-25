@@ -8,7 +8,7 @@
     "hook": "상호작용하면 내가 이 공간에 있다는 기분을 주는 WebGPU 3D 방",
     "summary": "상호작용하면 내가 이 공간에 있다는 기분을 주는 방을 중심으로, WebGPU로 그린 3D 장면과 물리를 실험하는 공간",
     "color": "#8fd6e8",
-    "cover": "assets/images/slopblog-spheres.webp",
+    "cover": "assets/images/slopblog-room.webp",
     "featured": true,
     "role": "1인 개발 (설계 · 구현 · CI)",
     "team": "1인",
@@ -25,6 +25,7 @@
       { "label": "CI 검증 게이트", "value": "5단계 자동 머지" }
     ],
     "media": [
+      { "type": "image", "src": "assets/images/slopblog-room.webp", "alt": "해 질 녘 창가 책상에 모니터와 소품이 놓인 3D 방", "caption": "메인 방" },
       { "type": "image", "src": "assets/images/slopblog-spheres.webp", "alt": "크고 작은 구와 도형이 어두운 공간에 가득 떠 있는 3D 장면", "caption": "구체 들판" },
       { "type": "image", "src": "assets/images/slopblog-meadow.webp", "alt": "비 오는 날 캠코더 화면으로 본 잔디 언덕", "caption": "바람 부는 초원" }
     ],

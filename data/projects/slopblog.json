@@ -4,7 +4,7 @@
   "doc": "프로젝트문서.md",
   "title": "SlopBlog",
   "tagline": "상호작용하면 내가 이 공간에 있다는 기분을 주는 WebGPU 3D 방",
-  "cover": "images/spheres.jpg",
+  "cover": "images/room.webp",
   "intent": {
     "text": "그래픽스 작업을 글이 아니라 직접 플레이하는 공간으로 보여 줍니다.",
     "verbatim": true
@@ -100,10 +100,10 @@
   ],
   "screenshots": [
     {
-      "src": "images/spheres.jpg",
-      "w": 900,
-      "h": 600,
-      "caption": "크고 작은 구와 도형이 떠 있는 구체 들판"
+      "src": "images/room.webp",
+      "w": 1334,
+      "h": 1000,
+      "caption": "해 질 녘 책상 앞 메인 방"
     }
   ],
   "retro": {
@@ -215,11 +215,11 @@
         "visuals": [
           {
             "kind": "image",
-            "src": "images/spheres.jpg",
-            "w": 900,
-            "h": 600,
+            "src": "images/room.webp",
+            "w": 1334,
+            "h": 1000,
             "caption": {
-              "text": "크고 작은 구와 도형이 떠 있는 구체 들판",
+              "text": "해 질 녘 책상 앞 메인 방",
               "verbatim": true
             }
           }
