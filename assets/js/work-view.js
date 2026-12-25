@@ -167,7 +167,7 @@ export function renderWork(root, work, next) {
       el('div', { class: 'media' }, (work.media ?? []).map((m) => media(m, work))),
       renderArchitecture(work.architecture),
       work.sections?.length ? el('div', { class: 'notes' }, work.sections.map((s) =>
-        el('section', {}, el('h2', {}, s.title),
+        el('section', {}, s.group && el('p', { class: 'note-group' }, s.group), el('h2', {}, s.title),
           el('div', { class: 'note-body' },
             s.text && el('p', {}, s.text),
             renderReason(s),

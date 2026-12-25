@@ -144,6 +144,7 @@ a { color: inherit; text-underline-offset: 4px; }
 .notes section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 10px 32px; }
 .notes h2 { font-size: 30px; }
 .notes p { white-space: pre-line; }
+.note-group { grid-column: 1 / -1; max-width: none; margin: 16px 0 10px; padding-top: 20px; border-top: 2px solid var(--ink); font-weight: 600; font-size: 20px; }
 .reason { display: grid; gap: 12px; margin: 0; }
 .reason div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 16px; }
 .reason dt { font-weight: 600; color: var(--accent); }

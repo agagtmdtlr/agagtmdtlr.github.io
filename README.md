@@ -53,7 +53,7 @@
 
 영상의 `loop`는 선택입니다. `true`면 소리 없이 자동으로 되풀이합니다. `sections`의 항목에도 같은 모양의 `media`를 넣으면 그 설명 아래에 나옵니다.
 
-`sections`의 항목은 `text` 대신 `why`, `how`, `result`로 나눠 적을 수 있습니다. 짧은 항목은 `points`에 `{ "label": "이름", "text": "설명" }`으로 적습니다.
+`sections`의 항목은 `text` 대신 `why`, `how`, `result`로 나눠 적을 수 있습니다. 짧은 항목은 `points`에 `{ "label": "이름", "text": "설명" }`으로 적습니다. 항목에 `group`을 적으면 그 항목 위에 묶음 이름과 구분선이 나옵니다.
 
 아래 항목은 선택입니다. 적은 것만 화면에 나옵니다. 실제 예시는 `works.json`의 `slopblog`입니다.
 
