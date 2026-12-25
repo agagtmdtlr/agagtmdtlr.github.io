@@ -15,6 +15,114 @@ function media(item, work) {
   }
 }
 
+function renderOutcomes(outcomes) {
+  const list = Array.isArray(outcomes) ? outcomes.filter((o) => o?.label && o?.value) : [];
+  if (!list.length) return null;
+  return el('dl', { class: 'work-outcomes', 'aria-label': '핵심 지표' },
+    list.map((o) => el('div', {}, el('dt', {}, o.label), el('dd', {}, o.value))));
+}
+
+function renderArchitecture(arch) {
+  if (!arch) return null;
+  const diagram = arch.diagram?.src
+    ? el('figure', { class: 'arch-diagram' },
+      el('img', { src: arch.diagram.src, alt: arch.diagram.alt ?? '', loading: 'lazy' }),
+      arch.diagram.caption && el('figcaption', {}, arch.diagram.caption))
+    : null;
+
+  const rejected = arch.rejected?.length
+    ? el('div', { class: 'arch-block' },
+      el('h3', {}, '배제한 대안'),
+      el('dl', { class: 'arch-rejected' }, arch.rejected.flatMap((r) => [
+        el('dt', {}, r.option), el('dd', {}, r.reason),
+      ])))
+    : null;
+
+  const bottlenecks = arch.bottlenecks?.length
+    ? el('div', { class: 'arch-block' },
+      el('h3', {}, '병목 · 트러블슈팅 (Before / After)'),
+      el('div', { class: 'table-scroll' },
+        el('table', { class: 'arch-metrics' },
+          el('thead', {}, el('tr', {},
+            el('th', { scope: 'col' }, '이슈'),
+            el('th', { scope: 'col' }, '이전'),
+            el('th', { scope: 'col' }, '이후'),
+            el('th', { scope: 'col' }, '조치'))),
+          el('tbody', {}, arch.bottlenecks.map((b) =>
+            el('tr', {},
+              el('td', {}, b.issue),
+              el('td', {}, b.before),
+              el('td', {}, b.after),
+              el('td', {}, b.fix)))))))
+    : null;
+
+  return el('section', { class: 'work-arch' },
+    el('h2', {}, '프로젝트 구조'),
+    el('div', { class: 'arch-body' },
+      diagram,
+      arch.chosen && el('p', { class: 'arch-chosen' }, arch.chosen),
+      rejected,
+      bottlenecks));
+}
+
+function renderTimeline(timeline) {
+  if (!timeline) return null;
+  const phases = timeline.phases?.length
+    ? el('ol', { class: 'work-timeline' }, timeline.phases.map((p) =>
+      el('li', { class: 'timeline-phase' },
+        el('div', { class: 'timeline-head' },
+          el('span', { class: 'timeline-num' }, p.phase),
+          p.badge && el('span', { class: 'timeline-badge' }, p.badge)),
+        el('h4', {}, p.title),
+        el('p', { class: 'timeline-range' }, p.range),
+        p.basis && el('p', { class: 'timeline-basis' }, p.basis),
+        p.items?.length && el('ul', { class: 'timeline-items' }, p.items.map((item) =>
+          el('li', {},
+            item.ref && el('code', {}, item.ref),
+            el('span', {}, item.text)))))))
+    : null;
+
+  const ciGates = timeline.ciGates?.length
+    ? el('div', { class: 'timeline-ci' },
+      el('h4', {}, 'CI · 자동 머지 게이트 (pr.yml · deploy.yml)'),
+      el('ol', { class: 'work-ci-gates' }, timeline.ciGates.map((g) =>
+        el('li', {},
+          el('code', {}, g.command),
+          el('span', {}, g.purpose)))))
+    : null;
+
+  return el('div', { class: 'work-timeline-block' },
+    el('h3', {}, timeline.title ?? '개발 타임라인'),
+    timeline.summary && el('p', { class: 'timeline-summary' }, timeline.summary),
+    timeline.source && el('p', { class: 'timeline-source' }, timeline.source),
+    phases,
+    ciGates,
+    timeline.note && el('p', { class: 'timeline-note' }, timeline.note));
+}
+
+function renderAppendix(workflow, timeline) {
+  if (!workflow && !timeline) return null;
+  const workflowBlock = workflow
+    ? el('div', { class: 'workflow-block' },
+      workflow.summary && el('p', { class: 'workflow-summary' }, workflow.summary),
+      el('div', { class: 'workflow-grid' },
+        workflow.delegated?.length && el('div', { class: 'workflow-col' },
+          el('h3', {}, '에이전트 위임'),
+          el('ul', {}, workflow.delegated.map((t) => el('li', {}, t)))),
+        workflow.verified?.length && el('div', { class: 'workflow-col' },
+          el('h3', {}, '직접 결정 · 검증'),
+          el('ul', {}, workflow.verified.map((t) => el('li', {}, t))))))
+    : null;
+
+  const label = workflow && timeline
+    ? '작업 프로세스 (AI Agent Workflow · 개발 타임라인)'
+    : workflow ? '작업 프로세스 (AI Agent Workflow)' : '개발 타임라인';
+
+  return el('details', { class: 'work-appendix' },
+    el('summary', {}, label),
+    el('div', { class: 'appendix-body' }, workflowBlock, renderTimeline(timeline)));
+}
+
 // 작품 상세 화면을 root 안에 그립니다.
 export function renderWork(root, work, next) {
   const facts = [
@@ -26,12 +134,15 @@ export function renderWork(root, work, next) {
     el('header', { class: 'work-head band' }, el('div', { class: 'wrap' },
       el('h1', {}, work.title),
       el('p', {}, work.summary),
+      renderOutcomes(work.outcomes),
       work.links?.length ? el('div', { class: 'work-links' }, work.links.map((l) => externalLink(l, 'button'))) : null)),
     el('div', { class: 'work-body band' }, el('div', { class: 'wrap' },
       el('dl', { class: 'facts' }, facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))),
       el('div', { class: 'media' }, (work.media ?? []).map((m) => media(m, work))),
-      el('div', { class: 'notes' }, (work.sections ?? []).map((s) =>
-        el('section', {}, el('h2', {}, s.title), el('p', {}, s.text)))),
+      renderArchitecture(work.architecture),
+      work.sections?.length ? el('div', { class: 'notes' }, work.sections.map((s) =>
+        el('section', {}, el('h2', {}, s.title), el('p', {}, s.text)))) : null,
+      renderAppendix(work.workflow, work.timeline),
       el('nav', { class: 'next', 'aria-label': '다른 작품' },
         el('a', { href: './#works' }, '작품 목록'),
         next && el('a', { href: `work.html?id=${encodeURIComponent(next.id)}` }, `다음 작품: ${next.title}`)))));
