@@ -59,6 +59,7 @@
 | `outcomes` | 작품 상세 위쪽의 핵심 지표 |
 | `architecture` | 프로젝트 구조, 배제한 대안, 병목 표 |
 | `workflow`, `timeline` | 접어 둔 작업 프로세스와 개발 타임라인 |
+| `portfolioId` | 작품 상세 위쪽의 슬라이드와 상세 문서 단추. 값은 `data/projects/`의 파일 이름 |
 
 첫 화면 지표는 `content/site.json`의 `metrics`입니다. 비우면 그 칸이 사라집니다.
 

@@ -123,6 +123,16 @@ function renderAppendix(workflow, timeline) {
     el('div', { class: 'appendix-body' }, workflowBlock, renderTimeline(timeline)));
 }
 
+// 포트폴리오 문서(슬라이드, 상세 문서)가 있는 작품에만 단추를 답니다.
+function docLinks(id) {
+  if (!id) return [];
+  const p = encodeURIComponent(id);
+  return [
+    el('a', { class: 'button line', href: `project.html?p=${p}` }, '슬라이드'),
+    el('a', { class: 'button line', href: `doc.html?p=${p}` }, '상세 문서'),
+  ];
+}
+
 // 작품 상세 화면을 root 안에 그립니다.
 export function renderWork(root, work, next) {
   const facts = [
@@ -130,12 +140,14 @@ export function renderWork(root, work, next) {
     ['인원', work.team], ['기간', work.period], ['도구', work.tools?.join(', ')],
   ].filter(([, value]) => value);
 
+  const buttons = [...(work.links ?? []).map((l) => externalLink(l, 'button')), ...docLinks(work.portfolioId)];
+
   root.replaceChildren(
     el('header', { class: 'work-head band' }, el('div', { class: 'wrap' },
       el('h1', {}, work.title),
       el('p', {}, work.summary),
       renderOutcomes(work.outcomes),
-      work.links?.length ? el('div', { class: 'work-links' }, work.links.map((l) => externalLink(l, 'button'))) : null)),
+      buttons.length ? el('div', { class: 'work-links' }, buttons) : null)),
     el('div', { class: 'work-body band' }, el('div', { class: 'wrap' },
       el('dl', { class: 'facts' }, facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))),
       el('div', { class: 'media' }, (work.media ?? []).map((m) => media(m, work))),
