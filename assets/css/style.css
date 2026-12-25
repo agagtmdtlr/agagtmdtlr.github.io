@@ -39,8 +39,11 @@ a { color: inherit; text-underline-offset: 4px; }
 
 .hero { background: var(--main); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; min-height: min(740px, calc(100svh - 56px)); overflow: clip; }
 .hero-text { position: relative; z-index: 1; padding-block: 40px; }
-.hero h1 { font-size: clamp(42px, 5.6vw, 82px); white-space: pre-line; }
+.hero h1 { font-size: clamp(46px, 6.4vw, 94px); line-height: 1; }
 .hero p { margin: 20px 0 28px; max-width: 36ch; }
+.hero .role { font: clamp(22px, 2vw, 28px)/1.2 var(--title); margin: 12px 0 0; }
+.hero .headline { font: clamp(24px, 2.2vw, 32px)/1.2 var(--title); margin: 22px 0 0; max-width: none; }
+.hero .headline + p { margin-top: 12px; }
 .hero .notice { font-size: 14px; margin: 28px 0 0; }
 .hero-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 0 0 28px; max-width: 460px; }
 .hero-metrics[hidden] { display: none; }
