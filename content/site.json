@@ -4,6 +4,11 @@
   "headline": "게임과 3D 아트를\n만듭니다",
   "intro": "어떤 작업을 하는 사람인지 한두 문장으로 적는 자리입니다. content/site.json에서 바꿀 수 있어요.",
   "notice": "구성 중인 템플릿입니다. 작품과 소개는 모두 예시예요.",
+  "metrics": [
+    { "label": "SlopBlog main 커밋", "value": "1,615", "context": "HEAD 161e224 기준" },
+    { "label": "등록 3D 씬", "value": "8개", "context": "contents.json 기준" },
+    { "label": "PR 검증 게이트", "value": "5단계", "context": "pr.yml 자동 머지" }
+  ],
   "hero": {
     "model": "assets/models/sample-arcade.glb",
     "poster": "assets/images/sample-arcade.webp",

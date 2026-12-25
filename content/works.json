@@ -1,5 +1,153 @@
 [
   {
+    "id": "slopblog",
+    "title": "SlopBlog",
+    "category": "그래픽스 · 웹엔진",
+    "year": "2026",
+    "hook": "Three.js 제거 후 WebGPU/WGSL 직접 구현 + Rapier3D 물리 통합, 5단계 PR 자동 검증·배포",
+    "summary": "직접 작성한 WebGPU 3D 씬 쇼케이스이자 렌더링·물리 실험실",
+    "color": "#8fd6e8",
+    "cover": "assets/images/sample-level.webp",
+    "featured": true,
+    "role": "1인 개발 (설계 · 구현 · CI)",
+    "team": "1인",
+    "period": "2026.11 – 진행 중 (contents.json 확인 기준)",
+    "tools": ["WebGPU", "WGSL", "TypeScript", "Vite", "Rapier3D"],
+    "links": [
+      { "label": "Live Demo", "url": "https://agagtmdtlr.github.io/SlopBlog/" },
+      { "label": "GitHub", "url": "https://github.com/agagtmdtlr/SlopBlog" }
+    ],
+    "outcomes": [
+      { "label": "main 총 커밋", "value": "1,615 (HEAD 161e224)" },
+      { "label": "런타임 의존성", "value": "1개 (@dimforge/rapier3d)" },
+      { "label": "등록 3D 씬", "value": "8개 (contents.json)" },
+      { "label": "CI 검증 게이트", "value": "5단계 자동 머지" }
+    ],
+    "media": [],
+    "architecture": {
+      "chosen": "콘텐츠별 독립 폴더(src/content/*)와 linkMap 경계(src/lib/linkMap/index.ts), Vitest 계층 테스트(src/layers.test.ts)로 씬 간 직접 import를 차단하고, 대용량 에셋은 Cloudflare R2와 assets/manifest.json으로 분리했습니다.",
+      "rejected": [
+        { "option": "Three.js 유지", "reason": "커스텀 WGSL 렌더 패스 및 리소스 수명 제어를 위해 WebGPU 직접 구현으로 전환" },
+        { "option": "정적 Markdown 블로그 프레임워크", "reason": "실시간 3D 인터랙션과 R2 에셋 해시 검증 파이프라인에 불필요한 추상화" }
+      ],
+      "bottlenecks": [
+        {
+          "issue": "프로파일러 패널 텍스트 잘림 및 수치 오표기",
+          "before": "고정 폭에서 라벨·값 잘림 및 일부 수치 오독",
+          "after": "출력 구조 개편 + 회귀 테스트로 재발 방지",
+          "fix": "e0dbd6a · 5bada64 반영"
+        },
+        {
+          "issue": "문서 크기 한도로 PR 자동 머지 차단",
+          "before": "문서 한도 초과 시 PR 중단",
+          "after": "한도는 경고 전용 전환, 색인 표는 병합 시 자동 갱신",
+          "fix": "2167fee 반영"
+        },
+        {
+          "issue": "렌더링 프레임타임 / 드로우콜 병목 (수치 입력 필요)",
+          "before": "측정값 입력 예정",
+          "after": "측정값 입력 예정",
+          "fix": "최적화 커밋·프로파일러 캡처 추가 예정"
+        }
+      ]
+    },
+    "sections": [
+      { "title": "프로젝트 개요", "text": "브라우저에서 직접 실행되는 WebGPU 기반 3D 실험실입니다. 메인 페이지(src/content/home/handheldPage.ts)는 160×144 디더링 LCD 캔버스 위에서 각 씬을 탐색할 수 있도록 구성되어 있으며, 대형 3D·미디어 에셋은 Cloudflare R2에 분리 저장합니다." }
+    ],
+    "workflow": {
+      "summary": "반복 구현과 초안 작업은 AI 에이전트에 위임하고, 모듈 경계·화면 확인·CI 게이트 통과 여부는 직접 결정·검증합니다.",
+      "delegated": [
+        "claude/* 브랜치 기반 씬 소품·렌더 패스 초안 구현",
+        "문서 초안 정리 및 초기 테스트 케이스 작성"
+      ],
+      "verified": [
+        "src/layers.test.ts 기반 모듈 경계 규칙 설계",
+        "npm run shot 헤드리스 촬영으로 화면 결과 확인",
+        "pr.yml 5단계 게이트(doc:index · doc:size · assets:check · test · build) 통과 후 자동 머지"
+      ]
+    },
+    "timeline": {
+      "title": "SlopBlog 실제 커밋·CI 기반 개발 타임라인",
+      "source": "Source: agagtmdtlr/SlopBlog main branch (HEAD 161e224, 총 1,615 커밋) · contents.json · workflow YAML",
+      "summary": "직접 확인된 8개 씬 등록·갱신 기록(2026-11-25 ~ 12-25)과 최신 main 커밋(12-22 ~ 12-25)을 5단계로 정리했습니다.",
+      "note": "직접 열람이 제한된 PR 총 건수, GitHub Actions 실행 로그, 2026-11-25 이전 커밋 페이지는 추정하지 않고 기재하지 않았습니다.",
+      "phases": [
+        {
+          "phase": "PHASE 01",
+          "title": "초기 3D 씬 확장",
+          "range": "2026-11-25 ~ 12-05",
+          "basis": "contents.json added 기준",
+          "badge": "4개 씬 등록",
+          "items": [
+            { "ref": "11-25", "text": "meadow · 바람 부는 초원" },
+            { "ref": "12-04", "text": "spheres · 구체 들판" },
+            { "ref": "12-05", "text": "sponza · Sponza" },
+            { "ref": "12-05", "text": "holo · 홀로그래피 천" }
+          ]
+        },
+        {
+          "phase": "PHASE 02",
+          "title": "물리 · 소품 씬 추가",
+          "range": "2026-12-14 ~ 12-21",
+          "basis": "contents.json added 기준",
+          "badge": "4개 씬 등록",
+          "items": [
+            { "ref": "12-14", "text": "box-stack · 상자 쌓기" },
+            { "ref": "12-16", "text": "sausage · 소시지" },
+            { "ref": "12-17", "text": "overgrown · 이끼 낀 게임기" },
+            { "ref": "12-21", "text": "planet · 작은 행성" }
+          ]
+        },
+        {
+          "phase": "PHASE 03",
+          "title": "씬 마감 · CI 병목 완화",
+          "range": "2026-12-22",
+          "basis": "main 검증 커밋 기준",
+          "badge": "문서·CI 개선",
+          "items": [
+            { "ref": "2167fee", "text": "문서 한도 경고 전환·색인 자동 갱신" },
+            { "ref": "68bac94", "text": "holo 물결·플레어·블룸" },
+            { "ref": "5ba8f4c", "text": "버섯 숲 단순 그림체 10개" },
+            { "ref": "7f9677b", "text": "메인 방 침대 소품 추가" }
+          ]
+        },
+        {
+          "phase": "PHASE 04",
+          "title": "방 디테일 · 프로파일러",
+          "range": "2026-12-22 ~ 12-24",
+          "basis": "main 검증 머지 기준",
+          "badge": "품질·회귀 가드",
+          "items": [
+            { "ref": "6f83fbc", "text": "Blender 천 시뮬·z-fighting 완화" },
+            { "ref": "0e4f437", "text": "뒤 벽 포스터·이불 레일" },
+            { "ref": "e0dbd6a", "text": "프로파일러 수치 오류 수정" },
+            { "ref": "5bada64", "text": "패널 잘림 회귀 테스트 고정" }
+          ]
+        },
+        {
+          "phase": "PHASE 05",
+          "title": "촬영 도구 · 최신 렌더",
+          "range": "2026-12-25",
+          "basis": "main 최신 커밋 기준",
+          "badge": "HEAD · 161e224",
+          "items": [
+            { "ref": "2788c0d", "text": "npm run shot 헤드리스 첫 판" },
+            { "ref": "c2458bf", "text": "클라우드 세션 촬영 문서화" },
+            { "ref": "999515b", "text": "작은 행성 틸트 시프트 초점" },
+            { "ref": "161e224", "text": "claude/planet-tilt-shift 머지" }
+          ]
+        }
+      ],
+      "ciGates": [
+        { "command": "npm run -s doc:index", "purpose": "docs/README.md 색인 자동 amend" },
+        { "command": "npm run -s doc:size", "purpose": "문서 크기 한도 검사 (경고 전용)" },
+        { "command": "npm run assets:check", "purpose": "R2 공개 URL · 잔여 draft 검증" },
+        { "command": "npm test", "purpose": "Vitest 전체 + src/layers.test.ts" },
+        { "command": "npm run build", "purpose": "tsc --noEmit && vite build" }
+      ]
+    }
+  },
+  {
     "id": "sample-level",
     "title": "예시 게임 프로젝트",
     "category": "게임",
@@ -7,7 +155,7 @@
     "summary": "어떤 게임인지, 무엇을 맡았는지 한두 문장으로 적습니다.",
     "color": "#8fd6e8",
     "cover": "assets/images/sample-level.webp",
-    "featured": true,
+    "featured": false,
     "role": "맡은 역할",
     "team": "팀 인원",
     "period": "작업 기간",
