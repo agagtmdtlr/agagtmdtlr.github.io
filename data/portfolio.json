@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-12-25",
+  "profile": {
+    "name": "agagtmdtlr",
+    "nameEn": "",
+    "headline": "게임과 3D 아트를 만듭니다",
+    "intro": "",
+    "email": "",
+    "github": "https://github.com/agagtmdtlr",
+    "links": []
+  },
+  "settings": {
+    "layout": "project",
+    "accent": "#C92A19"
+  },
+  "skills": [
+    {
+      "name": "WebGPU · WGSL",
+      "evidence": [
+        {
+          "text": "three.js 없이 scene · render · gpu 층을 직접 구현",
+          "project": "slopblog"
+        }
+      ]
+    },
+    {
+      "name": "성능 최적화",
+      "evidence": [
+        {
+          "text": "프로파일러로 구간을 나눠 휴대폰 프레임 저하의 원인을 찾아 해결",
+          "project": "slopblog"
+        },
+        {
+          "text": "메인 페이지 코드 용량을 560.4KB에서 307.2KB로 축소(gzip)",
+          "project": "slopblog"
+        }
+      ]
+    },
+    {
+      "name": "TypeScript",
+      "evidence": [
+        {
+          "text": "계층 테스트로 씬 사이의 직접 연결을 막는 구조",
+          "project": "slopblog"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    "slopblog"
+  ]
+}

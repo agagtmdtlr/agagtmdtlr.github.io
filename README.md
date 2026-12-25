@@ -76,6 +76,26 @@ python -m http.server 8000
 
 <http://localhost:8000>을 엽니다. `index.html`을 더블클릭하면 콘텐츠를 불러오지 못합니다.
 
+## 포트폴리오 문서 세 페이지
+
+| 페이지 | 주소 |
+|---|---|
+| 포트폴리오 페이지 (A4 제출용 PDF) | `portfolio.html` |
+| 슬라이드 (면접용, PDF와 PPTX 저장) | `project.html?p=slopblog` |
+| 프로젝트 상세 문서 | `doc.html?p=slopblog` |
+
+| 바꿀 것 | 파일 |
+|---|---|
+| 프로젝트 설명 글 | `src/slopblog/프로젝트문서.md` |
+| 이름, 한 줄 소개, 기술 스택 | `data/portfolio.json` |
+| 포트폴리오 페이지 요약, 슬라이드 구성 | `data/projects/slopblog.json` |
+| 세 페이지의 색 | `theme/theme.css` |
+| 버튼과 절 이름 | `theme/strings.tsv`의 "내 문구" 칸 |
+
+프로젝트 문서의 제목이나 표 머리를 바꾸면 `data/projects/slopblog.json`의 `sectionPath`와 `fp`도 같이 바꿔야 슬라이드가 그 부분을 찾습니다.
+
+화면 코드(`portfolio.html`, `project.html`, `doc.html`, `assets/` 바로 아래의 js와 css)는 김재훈(KooHoo) 님의 portfolio-template에서 가져왔습니다. 템플릿의 `index.html`은 첫 화면과 겹치지 않게 `portfolio.html`로 옮겼습니다. 템플릿의 `/portfolio-update` 명령은 `index.html`을 바꾸므로 이 저장소에서는 쓰지 않습니다.
+
 ## 외부 라이브러리
 
 `assets/js/vendor/three.bundle.js`는 [three.js](https://threejs.org/) 0.187.0(MIT)에서 뷰어에 필요한 부분만 묶은 파일입니다.
