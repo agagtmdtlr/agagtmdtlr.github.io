@@ -3,11 +3,11 @@
   "role": "게임 · 3D 아트",
   "headline": "게임과 3D 아트를\n만듭니다",
   "intro": "어떤 작업을 하는 사람인지 한두 문장으로 적는 자리입니다. content/site.json에서 바꿀 수 있어요.",
-  "notice": "구성 중인 템플릿입니다. 작품과 소개는 모두 예시예요.",
+  "notice": "구성 중이에요. SlopBlog 외의 작품과 소개 글은 아직 예시예요.",
   "metrics": [
-    { "label": "SlopBlog main 커밋", "value": "1,615", "context": "HEAD 161e224 기준" },
-    { "label": "등록 3D 씬", "value": "8개", "context": "contents.json 기준" },
-    { "label": "PR 검증 게이트", "value": "5단계", "context": "pr.yml 자동 머지" }
+    { "label": "SlopBlog 메인 페이지 코드 용량", "value": "45% 감소", "context": "gzip 560.4KB → 307.2KB, three.js 제거 전후" },
+    { "label": "SlopBlog에 공개한 3D 씬", "value": "8개", "context": "2026-12-25 기준" },
+    { "label": "PR 자동 검사", "value": "5단계", "context": "통과하면 병합과 배포까지 자동" }
   ],
   "hero": {
     "model": "assets/models/sample-arcade.glb",

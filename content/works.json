@@ -7,23 +7,26 @@
     "hook": "Three.js 제거 후 WebGPU/WGSL 직접 구현 + Rapier3D 물리 통합, 5단계 PR 자동 검증·배포",
     "summary": "직접 작성한 WebGPU 3D 씬 쇼케이스이자 렌더링·물리 실험실",
     "color": "#8fd6e8",
-    "cover": "assets/images/sample-level.webp",
+    "cover": "assets/images/slopblog-spheres.webp",
     "featured": true,
     "role": "1인 개발 (설계 · 구현 · CI)",
     "team": "1인",
-    "period": "2026.11 – 진행 중 (contents.json 확인 기준)",
+    "period": "2026.11 – 진행 중",
     "tools": ["WebGPU", "WGSL", "TypeScript", "Vite", "Rapier3D"],
     "links": [
       { "label": "Live Demo", "url": "https://agagtmdtlr.github.io/SlopBlog/" },
       { "label": "GitHub", "url": "https://github.com/agagtmdtlr/SlopBlog" }
     ],
     "outcomes": [
-      { "label": "main 총 커밋", "value": "1,615 (HEAD 161e224)" },
+      { "label": "메인 페이지 코드 용량(gzip)", "value": "560.4KB → 307.2KB (three.js 제거 전후)" },
       { "label": "런타임 의존성", "value": "1개 (@dimforge/rapier3d)" },
-      { "label": "등록 3D 씬", "value": "8개 (contents.json)" },
+      { "label": "등록 3D 씬", "value": "8개" },
       { "label": "CI 검증 게이트", "value": "5단계 자동 머지" }
     ],
-    "media": [],
+    "media": [
+      { "type": "image", "src": "assets/images/slopblog-spheres.webp", "alt": "크고 작은 구와 도형이 어두운 공간에 가득 떠 있는 3D 장면", "caption": "구체 들판" },
+      { "type": "image", "src": "assets/images/slopblog-meadow.webp", "alt": "비 오는 날 캠코더 화면으로 본 잔디 언덕", "caption": "바람 부는 초원" }
+    ],
     "architecture": {
       "chosen": "콘텐츠별 독립 폴더(src/content/*)와 linkMap 경계(src/lib/linkMap/index.ts), Vitest 계층 테스트(src/layers.test.ts)로 씬 간 직접 import를 차단하고, 대용량 에셋은 Cloudflare R2와 assets/manifest.json으로 분리했습니다.",
       "rejected": [
@@ -44,10 +47,16 @@
           "fix": "2167fee 반영"
         },
         {
-          "issue": "렌더링 프레임타임 / 드로우콜 병목 (수치 입력 필요)",
-          "before": "측정값 입력 예정",
-          "after": "측정값 입력 예정",
-          "fix": "최적화 커밋·프로파일러 캡처 추가 예정"
+          "issue": "휴대폰에서 메인 페이지 프레임이 느려짐",
+          "before": "창빛 가림 그림(1024² 캔버스)을 매 프레임 흐리게 다시 그리고 4MB 텍스처를 통째로 올림",
+          "after": "GPU 렌더 타깃(512²)에서 그리고 초당 12번까지만 갱신해 캔버스와 업로드를 없앰",
+          "fix": "프로파일러로 구간을 쪼개고 하나씩 꺼서 원인 확인 (#103 ~ #107)"
+        },
+        {
+          "issue": "메인 페이지가 받는 코드가 큼",
+          "before": "gzip 560.4KB (three.js 사용)",
+          "after": "gzip 307.2KB (WebGPU 직접 구현)",
+          "fix": "WebGPU 포팅으로 three.js 제거"
         }
       ]
     },
@@ -69,7 +78,7 @@
     "timeline": {
       "title": "SlopBlog 실제 커밋·CI 기반 개발 타임라인",
       "source": "Source: agagtmdtlr/SlopBlog main branch (HEAD 161e224, 총 1,615 커밋) · contents.json · workflow YAML",
-      "summary": "직접 확인된 8개 씬 등록·갱신 기록(2026-11-25 ~ 12-25)과 최신 main 커밋(12-22 ~ 12-25)을 5단계로 정리했습니다.",
+      "summary": "직접 확인된 8개 씬 등록·갱신 기록(2026-11-25 ~ 12-25)과 최신 main 커밋(12-23 ~ 12-25)을 5단계로 정리했습니다.",
       "note": "직접 열람이 제한된 PR 총 건수, GitHub Actions 실행 로그, 2026-11-25 이전 커밋 페이지는 추정하지 않고 기재하지 않았습니다.",
       "phases": [
         {
@@ -101,7 +110,7 @@
         {
           "phase": "PHASE 03",
           "title": "씬 마감 · CI 병목 완화",
-          "range": "2026-12-22",
+          "range": "2026-12-23",
           "basis": "main 검증 커밋 기준",
           "badge": "문서·CI 개선",
           "items": [
@@ -114,7 +123,7 @@
         {
           "phase": "PHASE 04",
           "title": "방 디테일 · 프로파일러",
-          "range": "2026-12-22 ~ 12-24",
+          "range": "2026-12-23 ~ 12-25",
           "basis": "main 검증 머지 기준",
           "badge": "품질·회귀 가드",
           "items": [

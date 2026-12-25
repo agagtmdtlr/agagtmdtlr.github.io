@@ -51,6 +51,17 @@
 { "type": "youtube", "id": "영상 ID", "alt": "영상 제목" }
 ```
 
+아래 항목은 선택입니다. 적은 것만 화면에 나옵니다. 실제 예시는 `works.json`의 `slopblog`입니다.
+
+| 항목 | 화면에서 |
+|---|---|
+| `hook` | 첫 화면 작품 카드의 설명 (없으면 `summary`) |
+| `outcomes` | 작품 상세 위쪽의 핵심 지표 |
+| `architecture` | 프로젝트 구조, 배제한 대안, 병목 표 |
+| `workflow`, `timeline` | 접어 둔 작업 프로세스와 개발 타임라인 |
+
+첫 화면 지표는 `content/site.json`의 `metrics`입니다. 비우면 그 칸이 사라집니다.
+
 ## 3D 모델
 
 Blender에서는 **File > Export > glTF 2.0**에서 형식을 **glTF Binary (.glb)**로 고릅니다. Meshopt 압축은 읽을 수 있고 Draco 압축은 읽지 못합니다. 휴대폰에서도 보도록 모델 하나를 10MB 아래로 두는 편이 좋습니다.
