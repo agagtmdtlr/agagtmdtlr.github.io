@@ -505,7 +505,7 @@
       {
         "key": "draw-batch",
         "chapter": "draws",
-        "layout": "problem",
+        "layout": "full",
         "tab": "최적화",
         "title": {
           "text": "6.2 메인 방을 묶어서 그리기",
