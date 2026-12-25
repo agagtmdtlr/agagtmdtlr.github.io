@@ -57,13 +57,18 @@ body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: anti
 .pf-headrow .pf-rlabel { flex-shrink: 0; max-width: 60%; }
 .t-CH .toprow .rl { flex: none; white-space: nowrap; }
 .pf-titlerow { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
-.pf-title { font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; color: var(--ink); }
+.pf-title { font-size: 36px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; color: var(--ink); }
 .pf-title .pf-part { font-size: 16px; font-weight: 700; color: var(--muted); margin-left: 12px; letter-spacing: 0; }
 .pf-body { position: absolute; left: 72px; width: 1136px; top: 152px; height: 516px; overflow: hidden; }
 .pf-bare > .pf-body { top: 56px; height: 612px; }
 .pf-sum { display: flex; flex-direction: column; }
 .pf-sum > .pf-head { position: static; flex: none; min-height: 88px; margin: 44px 72px 0; }
 .pf-sum > .pf-body { position: relative; top: auto; left: auto; width: auto; height: auto; flex: 1 1 0; min-height: 0; margin: 20px 72px 52px; }
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; }
+.stat { padding: 26px 32px; background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) * .9); }
+.st-l { font-size: 21px; font-weight: 700; color: var(--muted); }
+.st-v { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 6px !important; font-size: 40px; font-weight: 700; line-height: 1.2; color: var(--muted); }
+.st-v b { font-size: 60px; font-weight: 800; color: var(--accent-ink); }
 .pf-foot { position: absolute; left: 72px; right: 72px; bottom: 0; height: 44px; display: flex; align-items: center;
            justify-content: space-between; gap: 24px; font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--muted); }
 .pf-foot .pf-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -129,7 +134,7 @@ table.kv td.role { color: var(--accent-ink); font-weight: 800; }
                font-family: var(--display); font-weight: 800; font-size: 16px; flex: none; font-variant-numeric: lining-nums tabular-nums; }
 .toc-list .tx { flex: 1; min-width: 0; }
 .toc-list .t { display: block; font-size: 20px; font-weight: 800; line-height: 1.3; }
-.toc-list .d { display: block; font-size: 14px; color: var(--muted); line-height: 1.4; }
+.toc-list .d { display: block; font-size: 16px; color: var(--muted); line-height: 1.4; }
 .toc-list .pg { flex: none; font-family: var(--mono); font-size: 15px; color: var(--accent-ink); white-space: pre; }
 .toc-list.sub .n { width: 30px; height: 30px; border-radius: calc(var(--radius) * .45); font-size: 13px; }
 .toc-list.sub a { padding: 6px 0; gap: 12px; }
@@ -165,7 +170,7 @@ table.kv td.role { color: var(--accent-ink); font-weight: 800; }
 .msg-b .pf-note-err { color: var(--muted); font-size: 14px; }
 
 /* ── 도입 문장(결정 G7: 제목 + 도입 1~2줄, 머리 높이 가변) ── */
-.pf-lead { margin-top: 8px !important; max-width: 1080px; font-size: 17px; font-weight: 500; line-height: 1.55; color: var(--muted); }
+.pf-lead { margin-top: 8px !important; max-width: 1080px; font-size: 21px; font-weight: 500; line-height: 1.55; color: var(--muted); }
 
 /* ── 세로 가운데(결정 G8): 본문 안 .pf-fill 하나를 위아래 auto 여백으로. 내용이 상자보다 길면 여백 0(넘침은 감사가 봄)
      .pf-sizing = 시각 자료 맞추기(PF.fitVisuals) 동안만: .pf-fill이 본문 높이를 다 써서 .vis 칸 크기를 잴 수 있게 ── */
@@ -240,11 +245,11 @@ table.kv td.role { color: var(--accent-ink); font-weight: 800; }
 .fit-in { transform-origin: 0 0; }
 .fit-in pre { margin: 0 !important; padding: 14px 18px !important; background: transparent !important; }
 .fit-in pre code, .fit-in pre code.hljs { display: block; padding: 0; background: transparent; color: #E6E8F5; font-family: var(--mono); font-size: 14px; line-height: 1.5; white-space: pre; tab-size: 4; border-radius: 0; overflow: visible; }
-.vbox .cap { font-size: 13px; line-height: 1.4; color: var(--muted); text-align: center; }
+.vbox .cap { font-size: 18px; line-height: 1.4; color: var(--muted); text-align: center; }
 .vbox .cap .ix { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); margin-right: 6px; }
-table.md-table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.5; background: var(--paper); table-layout: auto; }
-table.md-table th { background: var(--th); color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); font-weight: 700; text-align: left; padding: 7px 11px; font-size: 13px; vertical-align: bottom; }
-table.md-table td { padding: 7px 11px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink); overflow-wrap: anywhere; }
+table.md-table { border-collapse: collapse; width: 100%; font-size: 20px; line-height: 1.5; background: var(--paper); table-layout: auto; }
+table.md-table th { background: var(--th); color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); font-weight: 700; text-align: left; padding: 9px 13px; font-size: 19px; vertical-align: bottom; }
+table.md-table td { padding: 9px 13px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink); overflow-wrap: anywhere; }
 table.md-table tbody tr:nth-child(even) td { background: var(--zebra); }
 table.md-table code { font-size: max(.86em, 12px); }   /* 머리 칸(13px) 안 코드도 코드 하한 12px 아래로 내려가지 않게 */
 table.md-table img { max-height: 120px; max-width: 100%; height: auto; }   /* width·height 속성(렌더러가 미리 잰 크기)으로 불러오기 전에도 자리를 잡음 */
@@ -256,10 +261,10 @@ table.md-table img { max-height: 120px; max-width: 100%; height: auto; }   /* wi
 .ncard.nonum { grid-template-columns: minmax(0, 1fr); }
 .ncard .num { width: 26px; height: 26px; border-radius: 50%; background: var(--glow); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
 .ncard .lb { display: block; font-size: 13px; font-weight: 800; letter-spacing: .02em; color: var(--accent-ink); margin-bottom: 3px; }
-.ncard p { font-size: 16px; line-height: 1.58; color: var(--ink); }
-.dk-text .ncard p { font-size: 17px; }
+.ncard p { font-size: 21px; line-height: 1.5; color: var(--ink); }
+.dk-text .ncard p { font-size: 22px; }
 .dk.tight .ncard { padding: 10px 14px; }
-.dk.tight .ncard p { font-size: 15px; line-height: 1.52; }
+.dk.tight .ncard p { font-size: 19px; line-height: 1.45; }
 .flow { display: grid; gap: 10px; align-items: stretch; }
 .flow.row { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
 .fstep { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) * .7); }

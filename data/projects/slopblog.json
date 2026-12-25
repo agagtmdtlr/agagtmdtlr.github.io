@@ -52,7 +52,13 @@
       "how": "창틀과 커튼, 나뭇잎이 해를 가리는 모양을 창 면의 그림 한 장에 모아 함께 읽습니다.",
       "why": "상호작용하면 내가 이 공간에 있다는 기분을 주기 위해서입니다.",
       "section": "2.1 노을 창빛과 커튼 그늘",
-      "image": null
+      "image": {
+        "src": "images/slopblog-sun-on.webp",
+        "w": 1334,
+        "h": 1000,
+        "caption": "노을 창빛을 껐을 때와 켰을 때",
+        "before": "images/slopblog-sun-off.webp"
+      }
     },
     {
       "title": "세 층으로 나눈 렌더러",
@@ -60,7 +66,12 @@
       "how": "scene 데이터를 render 층이 읽어 gpu 층의 자원으로 바꿉니다.",
       "why": "",
       "section": "3.1 그리는 층 나누기",
-      "image": null
+      "image": {
+        "src": "images/slopblog-layers.svg",
+        "w": 520,
+        "h": 408,
+        "caption": "scene, render, gpu 세 층"
+      }
     },
     {
       "title": "씬을 보면서 고치는 편집기",
@@ -113,6 +124,7 @@
     "section": ""
   },
   "deck": {
+    "chapterCovers": false,
     "chapters": [
       {
         "key": "overview",
@@ -185,8 +197,8 @@
         "layout": "overview",
         "tab": "개요",
         "title": {
-          "text": "1. 개요",
-          "verbatim": true
+          "text": "브라우저에서 바로 실행되는 3D 실험실입니다",
+          "verbatim": false
         },
         "lead": {
           "text": "브라우저에서 바로 실행되는 WebGPU 기반 3D 실험실입니다.",
@@ -231,8 +243,8 @@
         "layout": "full",
         "tab": "연출",
         "title": {
-          "text": "2. 내가 이 공간에 있다는 기분을 주는 연출",
-          "verbatim": true
+          "text": "손을 대면 방이 답하게 만들었습니다",
+          "verbatim": false
         },
         "lead": {
           "text": "메인 방은 단순히 실시간으로 그려 보이는 데 그치지 않고, 상호작용하면 내가 이 공간에 있다는 기분을 주려고 만들었습니다.",
@@ -262,8 +274,8 @@
         "layout": "full",
         "tab": "연출",
         "title": {
-          "text": "2.1 노을 창빛과 커튼 그늘",
-          "verbatim": true
+          "text": "노을 창빛에 따라 방의 빛과 그늘이 바뀝니다",
+          "verbatim": false
         },
         "lead": {
           "text": "방의 시간은 해 질 녘으로 정하고, 창으로 드는 노을빛과 모니터 화면 빛이 비슷한 몫을 갖게 했습니다.",
@@ -282,9 +294,65 @@
         ],
         "visuals": [
           {
-            "kind": "table",
-            "n": 1,
-            "fp": "고른 것|화면에 만든 것"
+            "kind": "image",
+            "src": "images/slopblog-sun-off.webp",
+            "w": 1334,
+            "h": 1000,
+            "caption": {
+              "text": "노을 창빛을 껐을 때",
+              "verbatim": false
+            }
+          },
+          {
+            "kind": "image",
+            "src": "images/slopblog-sun-on.webp",
+            "w": 1334,
+            "h": 1000,
+            "caption": {
+              "text": "노을 창빛을 켰을 때",
+              "verbatim": false
+            }
+          }
+        ]
+      },
+      {
+        "key": "window-weave",
+        "chapter": "direction",
+        "layout": "full",
+        "tab": "연출",
+        "title": {
+          "text": "커튼에 결을 넣어 천으로 읽히게 했습니다",
+          "verbatim": false
+        },
+        "lead": {
+          "text": "천의 결은 노멀 맵으로 줍니다. 끄면 무늬만 있는 매끈한 면이고, 켜면 올이 빛을 받아 천으로 읽힙니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "2. 내가 이 공간에 있다는 기분을 주는 연출",
+          "2.1 노을 창빛과 커튼 그늘"
+        ],
+        "points": [],
+        "visuals": [
+          {
+            "kind": "image",
+            "src": "images/slopblog-weave-off.webp",
+            "w": 900,
+            "h": 900,
+            "caption": {
+              "text": "커튼 결을 껐을 때",
+              "verbatim": false
+            }
+          },
+          {
+            "kind": "image",
+            "src": "images/slopblog-weave-on.webp",
+            "w": 900,
+            "h": 900,
+            "caption": {
+              "text": "커튼 결을 켰을 때",
+              "verbatim": false
+            }
           }
         ]
       },
@@ -294,8 +362,8 @@
         "layout": "full",
         "tab": "연출",
         "title": {
-          "text": "2.2 빛과 천을 함께 움직이기",
-          "verbatim": true
+          "text": "창을 열면 커튼과 그늘이 함께 움직입니다",
+          "verbatim": false
         },
         "lead": {
           "text": "창틀과 커튼, 나뭇잎이 해를 가리는 모양을 창 면의 그림 한 장에 모았습니다.",
@@ -331,8 +399,8 @@
         "layout": "full",
         "tab": "구조",
         "title": {
-          "text": "3.1 그리는 층 나누기",
-          "verbatim": true
+          "text": "장면 데이터와 GPU 코드를 세 층으로 나눴습니다",
+          "verbatim": false
         },
         "lead": {
           "text": "콘텐츠는 GPU를 직접 만지지 않고 장면 데이터만 만듭니다.",
@@ -373,8 +441,8 @@
         "layout": "full",
         "tab": "구조",
         "title": {
-          "text": "3.2 셰이더를 조각으로 나눠 관리하기",
-          "verbatim": true
+          "text": "셰이더를 조각 9개로 나눠 함께 씁니다",
+          "verbatim": false
         },
         "lead": {
           "text": "여러 씬이 함께 쓰는 셰이더 코드는 WGSL 조각 파일로 나눠 둡니다.",
@@ -410,8 +478,8 @@
         "layout": "full",
         "tab": "구조",
         "title": {
-          "text": "3.3 공용 재질 하나를 여러 씬에서 쓰기",
-          "verbatim": true
+          "text": "재질 하나를 여러 씬에서 씁니다",
+          "verbatim": false
         },
         "lead": {
           "text": "빛과 그림자, 톤 매핑은 공용 PBR 재질 한 곳에서 계산합니다.",
@@ -442,8 +510,8 @@
         "layout": "overview",
         "tab": "구조",
         "title": {
-          "text": "3.4 씬끼리 얽히지 않게 하기",
-          "verbatim": true
+          "text": "씬끼리 얽히지 않게 테스트로 막았습니다",
+          "verbatim": false
         },
         "lead": null,
         "sectionPath": [
@@ -475,8 +543,8 @@
         "layout": "full",
         "tab": "선택",
         "title": {
-          "text": "4.1 고민과 선택",
-          "verbatim": true
+          "text": "렌더 단계를 직접 제어하려고 three.js를 걷어 냈습니다",
+          "verbatim": false
         },
         "lead": {
           "text": "WebGPU로 옮겨 컴퓨트 셰이더를 쓸 수 있는 기반을 만들었습니다.",
@@ -489,8 +557,8 @@
         "points": [
           {
             "label": "",
-            "text": "이후 파이프라인과 렌더 단계를 직접 제어하려고 three.js를 걷어 냈고, 그 위에 벡터 필드 파티클 시뮬레이션을 컴퓨트로 구현했습니다.",
-            "verbatim": true
+            "text": "three.js를 걷어 낸 자리에 벡터 필드 파티클 시뮬레이션을 컴퓨트로 구현했습니다.",
+            "verbatim": false
           }
         ],
         "visuals": [
@@ -507,11 +575,11 @@
         "layout": "full",
         "tab": "결과",
         "title": {
-          "text": "4.2 결과",
-          "verbatim": true
+          "text": "메인 페이지가 받는 코드를 45% 줄였습니다",
+          "verbatim": false
         },
         "lead": {
-          "text": "메인 페이지가 받는 코드가 45% 줄었습니다.",
+          "text": "두 값은 모두 압축한(gzip) JS와 CSS를 더한 크기입니다.",
           "verbatim": true
         },
         "sectionPath": [
@@ -521,15 +589,21 @@
         "points": [
           {
             "label": "",
-            "text": "들인 비용만큼의 이점은 확인하지 못했습니다. 비용과 이점, 다음에 지킬 기준은 9장에 적었습니다.",
+            "text": "들인 비용만큼의 이점은 확인하지 못했습니다.",
             "verbatim": true
           }
         ],
-        "visuals": [
+        "visuals": [],
+        "stats": [
           {
-            "kind": "table",
-            "n": 1,
-            "fp": "페이지|three.js 사용|WebGPU 직접 구현"
+            "label": "메인 페이지",
+            "from": "560.4KB",
+            "to": "307.2KB"
+          },
+          {
+            "label": "상자 쌓기",
+            "from": "417.8KB",
+            "to": "164.2KB"
           }
         ]
       },
@@ -539,8 +613,8 @@
         "layout": "problem",
         "tab": "문제 해결",
         "title": {
-          "text": "5.1 문제와 해결",
-          "verbatim": true
+          "text": "휴대폰에서 느려진 프레임을 고쳤습니다",
+          "verbatim": false
         },
         "lead": null,
         "sectionPath": [
@@ -562,8 +636,8 @@
         "layout": "overview",
         "tab": "문제 해결",
         "title": {
-          "text": "5.2 원인을 찾은 방법",
-          "verbatim": true
+          "text": "하나씩 끄며 원인을 찾았습니다",
+          "verbatim": false
         },
         "lead": {
           "text": "짐작으로 고치지 않고 재고, 쪼개고, 끄고, 옮기고, 다시 쟀습니다.",
@@ -598,10 +672,13 @@
         "layout": "full",
         "tab": "최적화",
         "title": {
-          "text": "6.2 메인 방을 묶어서 그리기",
+          "text": "그리기 호출을 337번에서 159번으로 줄였습니다",
+          "verbatim": false
+        },
+        "lead": {
+          "text": "멈춰 있고 재질이 같은 메시 216개를 28묶음으로 이어 그렸습니다",
           "verbatim": true
         },
-        "lead": null,
         "sectionPath": [
           "6. 그리기 호출 줄이기",
           "6.2 메인 방을 묶어서 그리기"
@@ -618,11 +695,12 @@
             "verbatim": true
           }
         ],
-        "visuals": [
+        "visuals": [],
+        "stats": [
           {
-            "kind": "table",
-            "n": 1,
-            "fp": "단계|내용"
+            "label": "장면을 그리는 호출",
+            "from": "337번",
+            "to": "159번"
           }
         ]
       },
@@ -632,11 +710,11 @@
         "layout": "full",
         "tab": "작업 방식",
         "title": {
-          "text": "7.1 환경을 나눈 이유와 방식",
-          "verbatim": true
+          "text": "클라우드에서 틀을 잡고 로컬에서 다듬습니다",
+          "verbatim": false
         },
         "lead": {
-          "text": "아이디어는 자리에 오래 앉아 있는다고 나오지 않습니다. 그래서 떠오른 아이디어를 어디서든 빠르게 확인할 수 있게 작업 환경을 나눴습니다.",
+          "text": "떠오른 아이디어를 어디서든 빠르게 확인할 수 있게 작업 환경을 나눴습니다.",
           "verbatim": true
         },
         "sectionPath": [
@@ -644,11 +722,6 @@
           "7.1 환경을 나눈 이유와 방식"
         ],
         "points": [
-          {
-            "label": "",
-            "text": "클라우드에는 GPU가 없고 자원도 제한돼 움직임과 속도, 실제 기기의 화면은 확인할 수 없지만, 프리비즈를 빨리 뽑아 아이디어를 직관적으로 확인할 수 있습니다.",
-            "verbatim": true
-          },
           {
             "label": "",
             "text": "클라우드에서 올린 작업은 자동 검사를 통과하면 바로 웹에 배포돼서 실제 화면으로 판단합니다.",
@@ -674,8 +747,8 @@
         "layout": "full",
         "tab": "도구",
         "title": {
-          "text": "7.2 로컬에서 쓰려고 만든 편집기",
-          "verbatim": true
+          "text": "실제 화면을 보며 값을 고치는 편집기를 만들었습니다",
+          "verbatim": false
         },
         "lead": {
           "text": "로컬에서 세부를 끌어올리려고 편집기를 직접 만들었습니다.",
@@ -686,11 +759,6 @@
           "7.2 로컬에서 쓰려고 만든 편집기"
         ],
         "points": [
-          {
-            "label": "",
-            "text": "코드를 고치지 않고, 실제로 도는 씬을 보면서 값을 바꿉니다.",
-            "verbatim": true
-          },
           {
             "label": "",
             "text": "저장한 값은 JSON 파일에 남고, 편집기의 단추로 main에 올립니다.",
@@ -711,8 +779,8 @@
         "layout": "full",
         "tab": "작업 방식",
         "title": {
-          "text": "7.4 만드는 중인 씬을 배포된 사이트에서 점검하기",
-          "verbatim": true
+          "text": "만드는 중인 씬도 배포된 사이트에서 점검합니다",
+          "verbatim": false
         },
         "lead": {
           "text": "완성된 작품만 메인 목록에 올립니다.",
@@ -726,11 +794,6 @@
           {
             "label": "",
             "text": "만드는 중인 씬은 목록에 없지만 주소로는 열려서, 배포된 사이트에서 실제 기기로 바로 점검합니다.",
-            "verbatim": true
-          },
-          {
-            "label": "",
-            "text": "방문자는 완성된 작품을 감상하고, 저는 같은 사이트에서 다음 작품을 확인합니다.",
             "verbatim": true
           }
         ],
@@ -748,8 +811,8 @@
         "layout": "full",
         "tab": "",
         "title": {
-          "text": "8. AI와 일한 방식",
-          "verbatim": true
+          "text": "반복 작업은 AI에 맡기고 확인은 직접 했습니다",
+          "verbatim": false
         },
         "lead": {
           "text": "반복 구현과 초안 작업은 AI 에이전트에 맡기고, 모듈 경계와 화면 확인, 자동 검사 통과 여부는 직접 정하고 확인합니다.",
@@ -773,11 +836,11 @@
         "layout": "full",
         "tab": "회고",
         "title": {
-          "text": "9.1 비용과 이점",
-          "verbatim": true
+          "text": "들인 비용만큼의 이점은 확인하지 못했습니다",
+          "verbatim": false
         },
         "lead": {
-          "text": "옮기는 일은 끝냈지만, 들인 비용만큼의 이점은 확인하지 못했습니다.",
+          "text": "2026년 12월 21일부터 22일까지 약 30시간에 걸쳐 커밋 73개로 옮겼고, 직접 관리할 공용 렌더 코드가 약 6,300줄에서 약 17,300줄로 늘었습니다.",
           "verbatim": true
         },
         "sectionPath": [
@@ -787,12 +850,12 @@
         "points": [
           {
             "label": "",
-            "text": "2026년 12월 21일부터 22일까지 약 30시간에 걸쳐 커밋 73개로 옮겼고, 직접 관리할 공용 렌더 코드가 약 6,300줄에서 약 17,300줄로 늘었습니다.",
+            "text": "코드가 작아지고 렌더 구조를 직접 제어하게 된 것은 얻은 점입니다.",
             "verbatim": true
           },
           {
             "label": "",
-            "text": "코드가 작아지고 렌더 구조를 직접 제어하게 된 것은 얻은 점입니다. 프레임 시간은 전후를 비교하지 않아 나아졌는지 말할 수 없습니다.",
+            "text": "프레임 시간은 전후를 비교하지 않아 나아졌는지 말할 수 없습니다.",
             "verbatim": true
           }
         ],
@@ -810,8 +873,8 @@
         "layout": "full",
         "tab": "회고",
         "title": {
-          "text": "9.1 비용과 이점",
-          "verbatim": true
+          "text": "휴대폰에서는 장면이 오히려 늦게 떴습니다",
+          "verbatim": false
         },
         "lead": {
           "text": "이식 직전과 직후 버전을 같은 장면으로 번갈아 열어 PC와 갤럭시 A34에서 세 번씩 쟀습니다.",
@@ -822,11 +885,6 @@
           "9.1 비용과 이점"
         ],
         "points": [
-          {
-            "label": "",
-            "text": "당시 배포본과 비교하면 장면이 다 보이기까지 PC는 13.9초에서 4.2초로, 휴대폰은 18.8초에서 11.2초로 줄었습니다. 하지만 이 차이에는 분할 로드를 없앤 효과가 섞여 있습니다.",
-            "verbatim": true
-          },
           {
             "label": "",
             "text": "분할 로드를 끈 three.js와 비교하면 PC는 4.6초에서 4.2초로 조금 줄었고, 휴대폰은 7.8초에서 11.2초로 오히려 늘었습니다.",
@@ -852,8 +910,8 @@
         "layout": "full",
         "tab": "회고",
         "title": {
-          "text": "9.2 실패의 원인과 다음에 지킬 기준",
-          "verbatim": true
+          "text": "다음에는 기대하는 이점을 숫자로 먼저 적습니다",
+          "verbatim": false
         },
         "lead": {
           "text": "옮긴 것 자체보다, 이점을 재지 않고 끝까지 진행한 것이 실패였습니다.",
@@ -863,18 +921,7 @@
           "9. WebGPU 이식 돌아보기",
           "9.2 실패의 원인과 다음에 지킬 기준"
         ],
-        "points": [
-          {
-            "label": "",
-            "text": "2026년 12월 16일에는 셰이더 변환이 컴파일 4.4~4.6초 가운데 약 1초뿐이라 이식을 한 번 접었습니다.",
-            "verbatim": true
-          },
-          {
-            "label": "",
-            "text": "닷새 뒤 속도 조건을 빼고 다시 시작하면서, 이점을 무엇으로 판단할지는 정하지 않았습니다.",
-            "verbatim": true
-          }
-        ],
+        "points": [],
         "visuals": [
           {
             "kind": "table",
@@ -889,13 +936,10 @@
         "layout": "full",
         "tab": "회고",
         "title": {
-          "text": "9.3 재고 한 일과 재지 않고 한 일",
-          "verbatim": true
+          "text": "재고 한 일과 재지 않고 한 일은 결과가 갈렸습니다",
+          "verbatim": false
         },
-        "lead": {
-          "text": "같은 프로젝트에서 재고 나서 한 일과 재지 않고 시작한 일의 결과가 갈렸습니다.",
-          "verbatim": true
-        },
+        "lead": null,
         "sectionPath": [
           "9. WebGPU 이식 돌아보기",
           "9.3 재고 한 일과 재지 않고 한 일"
@@ -904,11 +948,6 @@
           {
             "label": "",
             "text": "AI로 작업하면서 만드는 속도는 빨라졌지만, 만드는 비용까지 무료는 아니라는 것을 깨달았습니다.",
-            "verbatim": true
-          },
-          {
-            "label": "",
-            "text": "늘어난 코드를 이해하고 확인하고 관리하는 일은 그대로 제 몫으로 남았습니다. 그래서 빨리 만들 수 있을수록 만들 이유를 먼저 재기로 했습니다.",
             "verbatim": true
           }
         ],
@@ -921,5 +960,19 @@
         ]
       }
     ]
-  }
+  },
+  "brief": [
+    {
+      "label": "목표",
+      "text": "그래픽스 작업을 글이 아니라 직접 플레이하는 공간으로 보여 주기"
+    },
+    {
+      "label": "한 일",
+      "text": "메인 방의 노을 창빛과 커튼을 연출하고, three.js를 걷어 내 WebGPU로 직접 그림"
+    },
+    {
+      "label": "결과",
+      "text": "메인 페이지 코드 45% 감소(gzip), 메인 방의 그리기 호출 337번에서 159번으로 감소. 이식에 들인 비용만큼의 이점은 확인하지 못함"
+    }
+  ]
 }

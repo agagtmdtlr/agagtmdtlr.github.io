@@ -196,6 +196,9 @@
     const points = sl.points || [];
     const vis = (list) => `<div class="vis">${list.join('')}</div>`;
     const tight = variant.tight ? ' tight' : '';
+    if (sl.stats?.length) {                                              // 큰 숫자(전 → 후). 값은 원문의 수치 그대로
+      return `<div class="dk dk-text${tight}"><div class="stats">${sl.stats.map((x) => `<div class="stat"><p class="st-l">${esc(x.label)}</p><p class="st-v"><span>${esc(x.from)}</span><span class="st-a">→</span><b>${esc(x.to)}</b></p></div>`).join('')}</div>${ncards(points, { row: true, num: false })}</div>`;
+    }
     if (!vs.length) {
       if (sl.layout === 'problem') return `<div class="dk dk-text${tight}">${flowHtml(points, variant.stack || variant.tight ? 'row' : 'col')}</div>`;
       return `<div class="dk dk-text${tight}">${ncards(points, { two: points.length >= 3 && !variant.stack, num: sl.layout !== 'overview' })}</div>`;
@@ -327,9 +330,11 @@
         scenes.forEach((s) => used.add(s.id));
         slides.push({ sl, scenes });
       });
-      const chs = chapterScene(c, ci, chId, slides, foot, auto, p.title);
-      chapterScenes.push(chs, ...slides.flatMap((x) => x.scenes));
-      tocItems.push({ c, chId, n: slides.reduce((a, x) => a + x.scenes.length, 0) });
+      // deck.chapterCovers가 false면 장 표지를 넣지 않고, 목차는 그 장의 첫 장면으로 보냄(장 이름은 장면 왼쪽 위에 나옴)
+      const covers = p.deck?.chapterCovers !== false;
+      if (covers) chapterScenes.push(chapterScene(c, ci, chId, slides, foot, auto, p.title));
+      chapterScenes.push(...slides.flatMap((x) => x.scenes));
+      tocItems.push({ c, chId: covers ? chId : slides[0].scenes[0].id, n: slides.reduce((a, x) => a + x.scenes.length, 0) });
     });
     const retro = buildRetro(p.retro || {}, p, foot, auto);
     const end = endScene(p, foot, ext, auto);
@@ -364,6 +369,7 @@
       }
     } else if (/^shots/.test(want)) to = scenes.find((s) => s.classList.contains('l-screens'))?.id || '';
     else if (want === 'more') to = 'end';
+    else if (/^ch-/.test(want)) { const c = model.find((x) => `ch-${x.key}` === want); if (c) to = `d-${c.slides[0].key}`; }   // 장 표지를 뺀 슬라이드의 옛 주소
     else if (/^retro/.test(want)) to = 'retro';
     else if (/^d-/.test(want)) to = PF.deckSceneNear(p, want, (id) => scenes.some((s) => s.id === id));   // 숨겼거나 다시 빌드로 없어진 장면
     if (!to || !scenes.some((s) => s.id === to)) to = /^(hl|ts|shots|more|retro|d-|ch-)/.test(want) ? 'toc' : '';

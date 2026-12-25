@@ -178,7 +178,8 @@
     const shots = hl.map((h, i) => ({ h, i })).filter(({ h }) => h.image?.src);
     const tiles = shots.map(({ h, i }) => {
       const d = h.image.w && h.image.h ? ` width="${h.image.w}" height="${h.image.h}"` : '';
-      return `<figure class="shot" data-fi="${i}"><div class="shot-m"><img src="${esc(PF.srcPath(p.id, h.image.src))}" alt="${esc(capText(h.image.caption) || h.title)}"${d}></div>
+      const before = h.image.before ? `<img src="${esc(PF.srcPath(p.id, h.image.before))}" alt=""${d}>` : '';   // 전후 비교: 앞 그림을 왼쪽에 나란히
+      return `<figure class="shot" data-fi="${i}"><div class="shot-m${before ? ' pair' : ''}">${before}<img src="${esc(PF.srcPath(p.id, h.image.src))}" alt="${esc(capText(h.image.caption) || h.title)}"${d}></div>
         <figcaption><span class="n">${pad2(i + 1)}</span><span>${inline(capText(h.image.caption) || h.title)}</span></figcaption></figure>`;
     }).join('');
     const rows = hl.map((h, i) => `<li data-fi="${i}"><div class="fr-t"><p class="fk">${T('en.feature')} ${pad2(i + 1)}</p><h3>${inline(h.title)}</h3>${h.what ? `<p>${inline(h.what)}</p>` : ''}</div>

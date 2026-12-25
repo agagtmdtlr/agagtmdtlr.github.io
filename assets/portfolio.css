@@ -145,6 +145,7 @@ code { font-family: var(--mono); font-size: .88em; background: var(--accent-soft
 .shot { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: box-shadow .15s, border-color .15s; }
 .shot-m { display: flex; align-items: center; justify-content: center; padding: 14px; }
 .shot-m img { height: auto; max-height: 340px; object-fit: contain; border-radius: 8px; }   /* width 속성(data w/h)으로 받기 전에도 자리를 잡고, 최대 높이에 걸리면 비율 유지(contain) */
+.shot-m.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 .shot figcaption { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .n { flex: none; padding: 2px 8px; border-radius: var(--pill); background: var(--glow); color: #fff; font-family: var(--display); font-size: 11.5px; font-weight: 800;
      -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -235,66 +236,54 @@ code { font-family: var(--mono); font-size: .88em; background: var(--accent-soft
   .sec, .hero { padding: 0; border-top: 0; background: none !important; }
   .sec { margin-top: 14pt; }
   .sec.proj { break-before: page; margin-top: 0; }
-  #glance { break-before: page; margin-top: 0; }
   .sec-head { margin-bottom: 10pt; break-after: avoid; }
   .sec-head h2 { font-size: 17pt; margin-top: 4pt; }
-  .eyebrow { font-size: 8pt; }
+  .eyebrow { font-size: 9pt; }
   .sec-r { font-size: 9pt; }
-  .hero { padding: 26mm 0 10mm; }
+  .hero { padding: 4mm 0 4mm; }
   .hero h1 { font-size: 34pt; }
   .hero h1 .en { font-size: 13pt; }
   .headline { font-size: 15pt; margin-top: 12pt; }
   .upd { font-size: 9pt; }
-  .purls { display: grid; grid-template-columns: max-content 1fr; gap: 3pt 12pt; margin-top: 14pt; font-size: 9pt; }
+  .purls { display: grid; grid-template-columns: max-content 1fr; gap: 3pt 12pt; margin-top: 10pt; font-size: 9.5pt; }
   .purls > div { display: contents; }
   .purls dt { letter-spacing: 0; }
+  .purls .url { font-size: 9pt; letter-spacing: -.02em; }
   .purls dd, .purls a { color: var(--ink); }
   .about { padding-left: 14pt; }
-  .about p { font-size: 12.5pt; line-height: 1.7; }
-  .skill { grid-template-columns: 34mm 1fr; gap: 12pt; padding: 8pt 0; break-inside: avoid; }
+  .about p { font-size: 11pt; font-weight: 500; line-height: 1.6; }
+  .skill { grid-template-columns: 34mm 1fr; gap: 12pt; padding: 6pt 0; break-inside: avoid; }
   .skill h3 { font-size: 11.5pt; }
-  .skill li { font-size: 10pt; }
-  .chip { font-size: 8pt; }
+  .skill li { font-size: 10.5pt; }
+  .chip { font-size: 9pt; padding: 0 6pt; }
   .tagline { margin: -6pt 0 12pt; font-size: 11pt; }
   .pi { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16pt; padding: 0; background: none; border: 0; border-radius: 0; }
   .pi.nocover { grid-template-columns: 1fr; }
-  .cover { height: 78mm; background: none; padding: 4pt; }
+  .cover { height: 56mm; background: none; padding: 4pt; }
   .meta { grid-template-columns: 1fr 1fr; gap: 6pt 14pt; }
   .meta .wide { grid-column: 1 / -1; }
-  .meta dt, .intent .k, .purls dt { font-size: 7.5pt; }
-  .meta dd { font-size: 10pt; }
+  .meta dt, .intent .k, .purls dt { font-size: 9pt; }
+  .meta dd { font-size: 10.5pt; }
   .intent { margin-top: 12pt; }
-  .intent p + p { font-size: 10pt; }
+  .intent p + p { font-size: 10.5pt; }
   .tags { margin-top: 10pt; }
-  .tags li { font-size: 8.5pt; padding: 2pt 8pt; }
-  .sec.core { break-before: page; margin-top: 0; }                   /* 프로젝트마다 소개 1쪽 + 기능 소개 1쪽(화면 칸이 쪽 사이에서 갈리지 않게) */
+  .tags li { font-size: 9pt; padding: 2pt 8pt; }
+  .sec.core .sec-head, .fr-a, #glance, .contact { display: none; }   /* 소개와 기능을 한 쪽에. 프로젝트 이름·링크·요약·연락처는 같은 문서에 이미 있어 되풀이하지 않음 */
+  .sec.core { margin-top: 10pt; }
   .fe { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14pt; }
   .fe.noshot { grid-template-columns: 1fr; }
   .shots { position: static; }
   .fe[style*="--shots:3"] .shots, .fe[style*="--shots:4"] .shots { grid-template-columns: 1fr 1fr; }
-  .shot, .flist li, .glance > li, .ct-lk > div { break-inside: avoid; }
+  .shot, .flist li, .ct-lk > div { break-inside: avoid; }
   .shot-m { padding: 6pt; }
-  .shot-m img { max-height: 76mm; }
+  .shot-m img, .fe[style*="--shots:2"] .shot-m img { max-height: 50mm; }
   .fe[style*="--shots:1"] .shot-m img { max-height: 110mm; }
   .fe[style*="--shots:3"] .shot-m img, .fe[style*="--shots:4"] .shot-m img { max-height: 50mm; }
-  .shot figcaption { padding: 4pt 8pt; font-size: 8.5pt; }
-  .flist li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10pt; padding: 8pt 10pt; }
+  .shot figcaption { padding: 4pt 8pt; font-size: 9pt; }
+  .flist li { grid-template-columns: minmax(0, 1fr); padding: 5pt 10pt; }
   .flist h3 { font-size: 11pt; }
-  .flist .fr-t p:not(.fk) { font-size: 9.5pt; }
-  .fk { font-size: 7.5pt; }
-  .pill { font-size: 8pt; padding: 3pt 8pt; }
+  .flist .fr-t p:not(.fk) { font-size: 10.5pt; line-height: 1.5; }
+  .fk { font-size: 9pt; }
   .shot.on, .flist li.on { box-shadow: none; background: none; border-color: var(--line); }
-  .glance > li { grid-template-columns: 38mm minmax(0, 1fr) 34mm; gap: 10pt; padding: 8pt 0; }
-  .g-t a { font-size: 11pt; }
-  .g-b p { font-size: 9.5pt; }
-  .g-b .g-tags, .g-b .g-role, .g-t p { font-size: 8.5pt; }
-  .g-l { flex-direction: column; gap: 1pt; }
-  .g-l a, .ct-lk .row a { font-size: 9pt; }
-  .contact { margin-top: 22pt; }
-  .ct { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 18pt; margin-top: 8pt; }
-  .ct-name { font-size: 20pt; margin-bottom: 6pt; }
-  .ct-me p, .ct-lk > div { font-size: 9.5pt; }
-  .ct-me .em { font-size: 11pt; }
-  .ct-lk b { font-size: 11pt; }
   a { text-decoration: none; }
 }

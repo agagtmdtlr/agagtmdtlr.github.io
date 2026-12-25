@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="408" viewBox="0 0 260 204" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13.5" fill="#201715">
+<rect x="2" y="2" width="256" height="38" rx="6" fill="#F6F1EA" stroke="#C8281C" stroke-width="1.5"/>
+<text x="14" y="26" font-weight="700">콘텐츠</text><text x="76" y="26">씬마다 독립 폴더</text>
+<path d="M130.0 41v9m-4 -4l4 5 4-5" fill="none" stroke="#201715" stroke-width="1.5"/>
+<rect x="2" y="56" width="256" height="38" rx="6" fill="#F6F1EA" stroke="#C8281C" stroke-width="1.5"/>
+<text x="14" y="80" font-weight="700">scene</text><text x="76" y="80">무엇을 그릴지 담는 데이터</text>
+<path d="M130.0 95v9m-4 -4l4 5 4-5" fill="none" stroke="#201715" stroke-width="1.5"/>
+<rect x="2" y="110" width="256" height="38" rx="6" fill="#F6F1EA" stroke="#C8281C" stroke-width="1.5"/>
+<text x="14" y="134" font-weight="700">render</text><text x="76" y="134">재질 · 그리기 목록</text>
+<path d="M130.0 149v9m-4 -4l4 5 4-5" fill="none" stroke="#201715" stroke-width="1.5"/>
+<rect x="2" y="164" width="256" height="38" rx="6" fill="#F6F1EA" stroke="#C8281C" stroke-width="1.5"/>
+<text x="14" y="188" font-weight="700">gpu</text><text x="76" y="188">버퍼 · 텍스처 · 파이프라인</text>
+</svg>

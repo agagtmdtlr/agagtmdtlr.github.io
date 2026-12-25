@@ -50,12 +50,14 @@ function showWorks(works) {
     button.addEventListener('click', () => select(category));
     return button;
   }));
-  filters.hidden = categories.length < 3;
+  // 작품이 몇 개 없을 때는 분류 단추가 작품보다 먼저 눈에 띄지 않게 숨깁니다.
+  filters.hidden = categories.length < 3 || works.length < 4;
   select('전체');
 }
 
 function showAbout(about) {
-  document.getElementById('about-text').replaceChildren(...about.paragraphs.map((t) => el('p', {}, t)));
+  document.getElementById('about-text').replaceChildren(...about.paragraphs.map((p) =>
+    (p.lead ? el('p', {}, el('strong', {}, p.lead), p.text) : el('p', {}, p))));
   document.getElementById('skills').replaceChildren(...about.skills.flatMap((s) => [
     el('dt', {}, s.group), el('dd', {}, s.items.join(', ')),
   ]));
@@ -63,8 +65,17 @@ function showAbout(about) {
     el('li', {}, el('span', {}, h.period), el('div', {}, el('h3', {}, h.title), el('p', {}, h.detail)))));
 }
 
+// hero.image가 있으면 그림을, 없으면 돌려 보는 3D 모델을 보여 줍니다.
+function heroStage(hero) {
+  if (!hero.image) return createViewer({ src: hero.model, poster: hero.poster, alt: hero.alt, color: 'var(--main)' });
+  return el('figure', { class: 'hero-shot' },
+    el('img', { src: hero.image, alt: hero.alt ?? '', width: 1600, height: 1000 }),
+    hero.link && el('figcaption', {}, externalLink(hero.link, 'button')));
+}
+
 try {
-  const [site, works] = await Promise.all([load('site'), load('works')]);
+  const [site, all] = await Promise.all([load('site'), load('works')]);
+  const works = all.filter((w) => !w.hidden);
   document.title = `${site.name} 포트폴리오`;
   fillSite(site);
   showMetrics(site.metrics);
@@ -73,8 +84,7 @@ try {
   notice.hidden = !site.notice;
   showWorks(works);
   showAbout(site.about);
-  document.getElementById('hero-stage').append(
-    createViewer({ src: site.hero.model, poster: site.hero.poster, alt: site.hero.alt, color: 'var(--main)' }));
+  document.getElementById('hero-stage').append(heroStage(site.hero));
   // 목록이 그려진 뒤에야 위치가 정해지므로 #works 같은 주소로 다시 이동합니다.
   if (location.hash) document.querySelector(`#${CSS.escape(location.hash.slice(1))}`)?.scrollIntoView();
 } catch (error) {
