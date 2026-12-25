@@ -560,6 +560,43 @@
         ]
       },
       {
+        "key": "port-lesson",
+        "chapter": "webgpu",
+        "layout": "full",
+        "tab": "회고",
+        "title": {
+          "text": "4.5 재고 한 일과 직관으로 한 일",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "같은 프로젝트에서 재고 나서 한 일과 직관으로 시작한 일의 결과가 갈렸습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "4. three.js를 걷어 내고 WebGPU로 직접 그리기",
+          "4.5 재고 한 일과 직관으로 한 일"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "AI로 작업하면서 만드는 속도는 빨라졌지만, 만드는 비용까지 무료는 아니라는 것을 깨달았습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "늘어난 코드를 이해하고 확인하고 관리하는 일은 그대로 제 몫으로 남았습니다. 그래서 빨리 만들 수 있을수록 만들 이유를 먼저 재기로 했습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "구분|재고 나서 한 일|직관으로 시작한 일"
+          }
+        ]
+      },
+      {
         "key": "problem",
         "chapter": "mobile",
         "layout": "problem",
