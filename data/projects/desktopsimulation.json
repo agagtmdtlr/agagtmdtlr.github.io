@@ -117,6 +117,7 @@
     "section": ""
   },
   "deck": {
+    "chapterCovers": false,
     "chapters": [
       {
         "key": "overview",
@@ -161,8 +162,8 @@
         "layout": "overview",
         "tab": "개요",
         "title": {
-          "text": "1. 개요",
-          "verbatim": true
+          "text": "키 입력으로 움직이는 바탕화면 게임입니다",
+          "verbatim": false
         },
         "lead": {
           "text": "투명한 배경으로 바탕화면 위에 떠 있는 Windows용 방치형 게임입니다.",
@@ -212,8 +213,8 @@
         "layout": "full",
         "tab": "기획",
         "title": {
-          "text": "2.1 캐릭터 하나에서 감정 일기까지",
-          "verbatim": true
+          "text": "부족한 점을 채우며 기능을 늘렸습니다",
+          "verbatim": false
         },
         "lead": {
           "text": "처음에는 캐릭터 하나로 시작했고, 만들면서 부족하다고 느낀 점을 채워 왔습니다.",
@@ -244,8 +245,8 @@
         "layout": "full",
         "tab": "개요",
         "title": {
-          "text": "2.2 바탕화면에서 일어나는 일",
-          "verbatim": true
+          "text": "하던 일을 하면 마을이 따라 움직입니다",
+          "verbatim": false
         },
         "lead": {
           "text": "게임을 하려고 하던 일을 멈출 필요가 없습니다. 하던 일을 하면 마을이 따라 움직입니다.",
@@ -270,8 +271,8 @@
         "layout": "full",
         "tab": "기능",
         "title": {
-          "text": "2.3 함께 들어 있는 기능",
-          "verbatim": true
+          "text": "일과 일기가 칭호와 꾸미기로 이어집니다",
+          "verbatim": false
         },
         "lead": {
           "text": "일을 마치고 일기를 쓰면 칭호가 쌓이고, 칭호를 얻으면 일꾼을 꾸밀 아이템이 열립니다.",
@@ -296,8 +297,8 @@
         "layout": "full",
         "tab": "기능",
         "title": {
-          "text": "2.4 감정 일기 화면",
-          "verbatim": true
+          "text": "일꾼의 말풍선에 그날의 감정을 남깁니다",
+          "verbatim": false
         },
         "lead": {
           "text": "자물쇠가 잠긴 동안에는 일꾼들이 일기장 위를 돌아다니고, 열면 제자리에 서서 감정을 고르게 해 줍니다.",
@@ -337,8 +338,8 @@
         "layout": "full",
         "tab": "기능",
         "title": {
-          "text": "2.5 칭호와 꾸미기 화면",
-          "verbatim": true
+          "text": "칭호를 얻으면 꾸미기 아이템이 열립니다",
+          "verbatim": false
         },
         "lead": {
           "text": "칭호 메뉴는 얻은 칭호와 남은 칭호의 진행도를 함께 보여 주고, 꾸미기 메뉴의 잠긴 아이템은 칭호로 엽니다.",
@@ -378,8 +379,8 @@
         "layout": "full",
         "tab": "기능",
         "title": {
-          "text": "2.6 하단 메뉴와 설정 화면",
-          "verbatim": true
+          "text": "하단 메뉴에서 기록과 타이머를 함께 봅니다",
+          "verbatim": false
         },
         "lead": {
           "text": "하단 메뉴에는 켠 일수, 오늘 나온 일꾼 수, 타이머, 장착한 칭호가 나란히 있습니다.",
@@ -400,16 +401,6 @@
               "text": "하단 메뉴",
               "verbatim": true
             }
-          },
-          {
-            "kind": "image",
-            "src": "images/settings.jpg",
-            "w": 1200,
-            "h": 750,
-            "caption": {
-              "text": "설정",
-              "verbatim": true
-            }
           }
         ]
       },
@@ -419,8 +410,8 @@
         "layout": "full",
         "tab": "창",
         "title": {
-          "text": "3.1 클릭을 받을 때와 넘길 때",
-          "verbatim": true
+          "text": "빈 곳을 누르면 뒤에 있는 프로그램이 눌립니다",
+          "verbatim": false
         },
         "lead": {
           "text": "클릭을 넘기는 동안에는 Unity가 커서 위치를 갱신하지 않아서, 언제 클릭을 다시 받아야 하는지 알 수 없습니다.",
@@ -456,8 +447,8 @@
         "layout": "full",
         "tab": "입력",
         "title": {
-          "text": "3.2 창을 선택하지 않아도 키 받기",
-          "verbatim": true
+          "text": "다른 프로그램을 쓰는 동안에도 키를 받습니다",
+          "verbatim": false
         },
         "lead": {
           "text": "게임 창이 선택되지 않은 동안에는 Windows의 저수준 키보드 훅(`WH_KEYBOARD_LL`)으로 입력을 받습니다.",
@@ -493,8 +484,8 @@
         "layout": "full",
         "tab": "구조",
         "title": {
-          "text": "4.1 일거리에서 집까지",
-          "verbatim": true
+          "text": "일꾼의 행동을 네 상태로 나눴습니다",
+          "verbatim": false
         },
         "lead": {
           "text": "일꾼의 행동은 이동, 작업, 복귀, 종료 네 상태로 나눴습니다.",
@@ -530,8 +521,8 @@
         "layout": "full",
         "tab": "구조",
         "title": {
-          "text": "4.2 마을을 옮겨도 길을 잃지 않기",
-          "verbatim": true
+          "text": "마을을 옮겨도 일꾼은 가던 길을 갑니다",
+          "verbatim": false
         },
         "lead": {
           "text": "마을은 일꾼이 걷는 동안에도 옮길 수 있습니다. 그래서 일꾼의 목적지를 마을을 기준으로 한 로컬 좌표로 저장합니다.",
@@ -562,8 +553,8 @@
         "layout": "full",
         "tab": "애니메이션",
         "title": {
-          "text": "5.1 스프라이트 프레임에 맞춰 꾸미기",
-          "verbatim": true
+          "text": "꾸미기가 애니메이션 프레임을 따라갑니다",
+          "verbatim": false
         },
         "lead": {
           "text": "일꾼은 스프라이트 애니메이션이라 프레임마다 머리와 얼굴의 자리가 다릅니다.",
@@ -599,8 +590,8 @@
         "layout": "full",
         "tab": "소리",
         "title": {
-          "text": "5.2 여러 타격음을 한 박자로 섞기",
-          "verbatim": true
+          "text": "여러 타격음을 한 박자로 섞었습니다",
+          "verbatim": false
         },
         "lead": {
           "text": "자원마다 그대로 소리를 내면 시끄럽고 조화가 되지 않아서, 모든 일꾼의 소리를 한곳에서 섞습니다.",
@@ -631,8 +622,8 @@
         "layout": "full",
         "tab": "진행 상황",
         "title": {
-          "text": "6.1 진행 상황",
-          "verbatim": true
+          "text": "아직 개발 중이고 내려받을 빌드는 없습니다",
+          "verbatim": false
         },
         "lead": null,
         "sectionPath": [
@@ -660,8 +651,8 @@
         "layout": "full",
         "tab": "출처",
         "title": {
-          "text": "6.2 만든 방식과 에셋 출처",
-          "verbatim": true
+          "text": "외부 에셋의 출처와 만든 방식을 밝힙니다",
+          "verbatim": false
         },
         "lead": {
           "text": "그래픽과 글꼴, 효과음은 아래 외부 에셋을 썼습니다.",
@@ -692,5 +683,19 @@
         ]
       }
     ]
-  }
+  },
+  "brief": [
+    {
+      "label": "목표",
+      "text": "겹쳐 보이지만 단절된 내 공간과 게임 공간을 키 입력으로 잇기"
+    },
+    {
+      "label": "한 일",
+      "text": "다른 프로그램을 쓰는 동안에도 키를 받고, 빈 곳을 누른 클릭은 뒤로 넘기는 투명 창을 만듦"
+    },
+    {
+      "label": "결과",
+      "text": "게임 창을 선택하지 않아도 마을이 움직임. 아직 개발 중이고 내려받을 수 있는 빌드는 없음"
+    }
+  ]
 }

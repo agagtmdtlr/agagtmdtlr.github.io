@@ -44,31 +44,24 @@ function renderArchitecture(arch) {
       ])))
     : null;
 
-  const bottlenecks = arch.bottlenecks?.length
-    ? el('div', { class: 'arch-block' },
-      el('h3', {}, '병목 · 트러블슈팅 (Before / After)'),
-      el('div', { class: 'table-scroll' },
-        el('table', { class: 'arch-metrics' },
-          el('thead', {}, el('tr', {},
-            el('th', { scope: 'col' }, '이슈'),
-            el('th', { scope: 'col' }, '이전'),
-            el('th', { scope: 'col' }, '이후'),
-            el('th', { scope: 'col' }, '조치'))),
-          el('tbody', {}, arch.bottlenecks.map((b) =>
-            el('tr', {},
-              el('td', {}, b.issue),
-              el('td', {}, b.before),
-              el('td', {}, b.after),
-              el('td', {}, b.fix)))))))
-    : null;
-
   return el('section', { class: 'work-arch' },
     el('h2', {}, '프로젝트 구조'),
     el('div', { class: 'arch-body' },
       diagram,
       arch.chosen && el('p', { class: 'arch-chosen' }, arch.chosen),
-      rejected,
-      bottlenecks));
+      rejected));
+}
+
+// 문제를 고친 결과 표. 좁은 화면에서는 행마다 카드 하나가 되고, 칸 이름은 data-label에서 나옵니다.
+function renderResults(rows) {
+  if (!rows?.length) return null;
+  const cols = [['문제', 'issue'], ['고치기 전', 'before'], ['고친 뒤', 'after'], ['한 일', 'fix']];
+  return el('section', { class: 'work-arch' },
+    el('h2', {}, '문제와 결과'),
+    el('table', { class: 'arch-metrics' },
+      el('thead', {}, el('tr', {}, cols.map(([label]) => el('th', { scope: 'col' }, label)))),
+      el('tbody', {}, rows.map((row) =>
+        el('tr', {}, cols.map(([label, key]) => el('td', { 'data-label': label }, row[key])))))));
 }
 
 function renderTimeline(timeline) {
@@ -134,8 +127,8 @@ function docLinks(id) {
   if (!id) return [];
   const p = encodeURIComponent(id);
   return [
-    el('a', { class: 'button line', href: `project.html?p=${p}` }, '슬라이드'),
     el('a', { class: 'button line', href: `doc.html?p=${p}` }, '상세 문서'),
+    el('a', { class: 'button line wide-only', href: `project.html?p=${p}` }, '슬라이드'),
   ];
 }
 
@@ -147,12 +140,39 @@ function renderReason(section) {
   return el('dl', { class: 'reason' }, rows.map(([label, text]) => el('div', {}, el('dt', {}, label), el('dd', {}, text))));
 }
 
+function renderNote(s, work) {
+  return el('section', {}, s.group && el('p', { class: 'note-group' }, s.group), el('h2', {}, s.title),
+    el('div', { class: 'note-body' },
+      s.text && el('p', {}, s.text),
+      renderReason(s),
+      s.media?.length ? el('div', { class: 'media' }, s.media.map((m) => media(m, work))) : null));
+}
+
+// 이어진 more 항목은 접어 둔 상자 하나로 묶습니다.
+function renderNotes(sections, work) {
+  if (!sections.length) return null;
+  const blocks = [];
+  let fold = null;
+  for (const s of sections) {
+    if (!s.more) { fold = null; blocks.push(renderNote(s, work)); continue; }
+    if (!fold) blocks.push(fold = el('details', { class: 'work-appendix' }, el('summary', {}), el('div', { class: 'notes' })));
+    fold.lastChild.append(renderNote(s, work));
+    fold.firstChild.textContent = `다른 기능 ${fold.lastChild.childElementCount}가지 더 보기`;
+  }
+  return el('div', { class: 'notes' }, blocks);
+}
+
 // 작품 상세 화면을 root 안에 그립니다.
 export function renderWork(root, work, next) {
   const facts = [
-    ['분류', work.category], ['연도', work.year], ['역할', work.role],
-    ['인원', work.team], ['기간', work.period], ['도구', work.tools?.join(', ')],
+    ['분류', work.category], [work.period ? '기간' : '연도', work.period ?? work.year], ['역할', work.role],
+    // 역할에 인원이 이미 적혀 있으면 되풀이하지 않습니다.
+    ['인원', work.role?.includes(work.team) ? null : work.team], ['도구', work.tools?.join(', ')],
   ].filter(([, value]) => value);
+
+  // 구조와 결과는 architecture.after에 적은 항목 뒤에 나옵니다. 적지 않으면 설명보다 먼저 나옵니다.
+  const sections = work.sections ?? [];
+  const split = sections.findIndex((s) => s.title === work.architecture?.after) + 1;
 
   const buttons = [...(work.links ?? []).map((l) => externalLink(l, 'button')), ...docLinks(work.portfolioId)];
 
@@ -165,13 +185,10 @@ export function renderWork(root, work, next) {
     el('div', { class: 'work-body band' }, el('div', { class: 'wrap' },
       el('dl', { class: 'facts' }, facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))),
       el('div', { class: 'media' }, (work.media ?? []).map((m) => media(m, work))),
+      renderNotes(sections.slice(0, split), work),
+      renderResults(work.architecture?.bottlenecks),
       renderArchitecture(work.architecture),
-      work.sections?.length ? el('div', { class: 'notes' }, work.sections.map((s) =>
-        el('section', {}, s.group && el('p', { class: 'note-group' }, s.group), el('h2', {}, s.title),
-          el('div', { class: 'note-body' },
-            s.text && el('p', {}, s.text),
-            renderReason(s),
-            s.media?.length ? el('div', { class: 'media' }, s.media.map((m) => media(m, work))) : null)))) : null,
+      renderNotes(sections.slice(split), work),
       renderAppendix(work.workflow, work.timeline),
       el('nav', { class: 'next', 'aria-label': '다른 작품' },
         el('a', { href: './#works' }, '작품 목록'),

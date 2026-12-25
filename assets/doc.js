@@ -67,6 +67,9 @@
   const deckBtn = link({ href: deckUrl(), label: T('name.deck'), kind: 'page', cls: 'btn primary' });
   const tags = (p.tags || []).length ? `<ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
 
+  // 세 줄 요약(data의 brief: 목표 · 한 일 · 결과)
+  const brief = p.brief?.length ? `<dl class="brief">${p.brief.map((b) => `<div><dt>${esc(b.label)}</dt><dd>${inline(b.text)}</dd></div>`).join('')}</dl>` : '';
+
   root.innerHTML = `
     <header class="doc-head">
       <div class="doc-head-in">
@@ -87,6 +90,7 @@
           ${p.tagline ? `<p class="tagline">${inline(p.tagline)}</p>` : ''}
           <dl class="meta-line">${metaRows}</dl>
           ${tags}
+          ${brief}
           <details class="glance" id="glance"><summary>${T('doc.glance')}</summary>
             <div class="glance-body"><div class="actions">${deckBtn}${ext.join('')}</div>
             <p class="newtab-note">${T('doc.deck-note')}</p></div>
@@ -206,7 +210,9 @@
       const div = document.createElement('div');
       div.className = 'mermaid';
       div.id = `mmd-${n++}`;
-      div.textContent = code.textContent;
+      // 휴대폰에서는 가로 도식을 위에서 아래로 그림(가로로 줄이면 글자를 읽을 수 없음)
+      const narrow = matchMedia('screen and (max-width: 719.98px)').matches;
+      div.textContent = narrow ? code.textContent.replace(/^(\s*(?:flowchart|graph)\s+)LR\b/m, '$1TB') : code.textContent;
       const acc = /^\s*accTitle\s*:\s*(.+)$/m.exec(code.textContent)?.[1]?.trim();
       fig.dataset.label = acc || PF.t('doc.diagram-n', { n });
       fig.appendChild(div);
