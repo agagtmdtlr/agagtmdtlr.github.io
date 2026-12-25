@@ -59,6 +59,14 @@
         {
           "text": "바람에 반응하는 잔디와 꽃잎을 테셀레이션 셰이더와 로프 시뮬레이션으로 표현",
           "project": ""
+        },
+        {
+          "text": "바탕화면 위에 떠서 다른 프로그램의 키 입력에 반응하는 게임",
+          "project": "desktopsimulation"
+        },
+        {
+          "text": "스프라이트 프레임마다 자리를 기록해 꾸미기 아이템이 움직임을 따라가게 함",
+          "project": "desktopsimulation"
         }
       ]
     },
@@ -73,6 +81,7 @@
     }
   ],
   "projects": [
-    "slopblog"
+    "slopblog",
+    "desktopsimulation"
   ]
 }

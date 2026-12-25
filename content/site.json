@@ -3,7 +3,7 @@
   "role": "테크니컬 아티스트",
   "headline": "셰이더와 이펙트로\n장면을 만듭니다",
   "intro": "게임 엔진의 파티클 파트에서 1년 11개월 일했습니다. 요즘은 개인 프로젝트로 WebGPU 3D 장면을 직접 그리며 셰이더와 최적화를 다룹니다.",
-  "notice": "구성 중이에요. SlopBlog 외의 작품은 아직 예시예요.",
+  "notice": "구성 중이에요. SlopBlog와 DesktopSimulation 외의 작품은 아직 예시예요.",
   "metrics": [
     { "label": "SlopBlog 메인 페이지 코드 용량", "value": "45% 감소", "context": "gzip 560.4KB → 307.2KB, three.js 제거 전후" },
     { "label": "SlopBlog에 공개한 3D 씬", "value": "8개", "context": "2026-12-25 기준" },
@@ -29,6 +29,7 @@
     ],
     "history": [
       { "period": "2026.11 ~", "title": "SlopBlog, 개인 프로젝트", "detail": "three.js 없이 WebGPU로 그리는 3D 장면 8개를 공개했습니다." },
+      { "period": "2026.07 ~", "title": "DesktopSimulation, 개인 프로젝트", "detail": "바탕화면 위에 떠서 키보드 입력에 반응하는 Unity 게임을 만들고 있습니다." },
       { "period": "2025.04 ~ 2025.08", "title": "Unity 게임 프로젝트 4개", "detail": "플라워와 클레르 옵스퀴르 모작은 혼자, 치킨차차 모작(5명)과 던전런(11명)은 팀장으로 만들었습니다." },
       { "period": "2021.11 ~ 2023.09", "title": "펄어비스, 게임 엔진 그래픽스 파트", "detail": "파티클 렌더링과 에디터를 유지보수하고, 3ds Max용 파티클 에셋 작업 과정을 Blender로 옮기는 일에 참여했습니다." }
     ]

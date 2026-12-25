@@ -39,7 +39,7 @@
 ```
 
 - `id`는 주소에 쓰입니다. 영문 소문자, 숫자, `-`만 쓰고 겹치지 않게 합니다.
-- `cover`는 16:10 비율이 잘 맞습니다.
+- `cover`는 16:10 비율이 잘 맞습니다. 그림이 아직 없으면 `cover`를 빼고 `coverText`에 짧은 글을 적으면 카드에 그 글이 나옵니다.
 - `featured`가 `true`인 작품은 목록에서 한 줄 전체를 차지합니다.
 
 `media`에는 네 가지를 넣을 수 있습니다.
@@ -92,6 +92,8 @@ python -m http.server 8000
 | 포트폴리오 페이지 요약, 슬라이드 구성 | `data/projects/slopblog.json` |
 | 세 페이지의 색 | `theme/theme.css` |
 | 버튼과 절 이름 | `theme/strings.tsv`의 "내 문구" 칸 |
+
+표와 주소의 `slopblog` 자리에 `desktopsimulation`을 넣으면 DesktopSimulation 문서입니다. 새 프로젝트는 `src/`와 `data/projects/`에 파일을 만들고 `data/portfolio.json`의 `projects`에 이름을 더합니다.
 
 프로젝트 문서의 제목이나 표 머리를 바꾸면 `data/projects/slopblog.json`의 `sectionPath`와 `fp`도 같이 바꿔야 슬라이드가 그 부분을 찾습니다.
 

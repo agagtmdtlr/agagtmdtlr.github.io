@@ -24,8 +24,9 @@ function card(work, wide) {
     : null;
   return el('article', { class: wide ? 'card wide' : 'card' },
     el('a', { class: 'card-link', href: `work.html?id=${encodeURIComponent(work.id)}` },
-      el('figure', { style: `--card:${work.color ?? '#eee'}` },
-        el('img', { src: work.cover, alt: '', loading: 'lazy', width: 1600, height: 1000 })),
+      el('figure', { style: `--card:${work.color ?? '#eee'}` }, work.cover
+        ? el('img', { src: work.cover, alt: '', loading: 'lazy', width: 1600, height: 1000 })
+        : el('p', { class: 'cover-text', 'aria-hidden': 'true' }, work.coverText ?? work.title)),
       el('h3', {}, work.title),
       el('p', {}, summary),
       el('p', { class: 'meta' }, meta)),
