@@ -3,7 +3,7 @@
   "id": "slopblog",
   "doc": "프로젝트문서.md",
   "title": "SlopBlog",
-  "tagline": "직접 작성한 WebGPU 3D 씬 쇼케이스이자 렌더링·물리 실험실",
+  "tagline": "상호작용하면 내가 이 공간에 있다는 기분을 주는 WebGPU 3D 방",
   "cover": "images/spheres.jpg",
   "intent": {
     "text": "그래픽스 작업을 글이 아니라 직접 플레이하는 공간으로 보여 줍니다.",
@@ -47,6 +47,14 @@
   },
   "highlights": [
     {
+      "title": "노을 창빛과 커튼 그늘",
+      "what": "창을 열면 커튼이 날리고, 책상과 벽에 지는 그늘과 빛줄기가 함께 바뀝니다.",
+      "how": "창틀과 커튼, 나뭇잎이 해를 가리는 모양을 창 면의 그림 한 장에 모아 함께 읽습니다.",
+      "why": "상호작용하면 내가 이 공간에 있다는 기분을 주기 위해서입니다.",
+      "section": "2.1 노을 창빛과 커튼 그늘",
+      "image": null
+    },
+    {
       "title": "세 층으로 나눈 렌더러",
       "what": "콘텐츠는 GPU를 직접 만지지 않고 장면 데이터만 만듭니다. 장치를 잃었다가 다시 얻어도 장면은 이어서 그려집니다.",
       "how": "scene 데이터를 render 층이 읽어 gpu 층의 자원으로 바꿉니다.",
@@ -56,7 +64,7 @@
     },
     {
       "title": "three.js 대신 WebGPU 직접 구현",
-      "what": "메인 페이지가 받는 코드가 560.4KB에서 307.2KB로 45% 줄었습니다(gzip).",
+      "what": "메인 페이지가 받는 코드가 560.4KB에서 307.2KB로 45% 줄었습니다(gzip). 들인 비용만큼의 이점은 확인하지 못해 9장에서 돌아봤습니다.",
       "how": "three.js를 걷어 내고 렌더 패스와 자원을 직접 다룹니다.",
       "why": "파이프라인과 렌더 단계를 직접 제어하기 위해서입니다.",
       "section": "4.2 결과",
@@ -84,7 +92,7 @@
       "title": "휴대폰에서 느려진 메인 페이지",
       "problem": "휴대폰에서 메인 페이지의 프레임이 느려졌습니다.",
       "cause": "창빛을 가리는 1024² 캔버스를 매 프레임 흐리게 다시 그리고, 4MB 텍스처를 통째로 GPU에 올렸습니다.",
-      "solution": "512² GPU 렌더 타깃에서 그리고, 다시 그리는 횟수를 초당 12번까지로 제한했습니다.",
+      "solution": "512² GPU 렌더 타깃에서 그리고, 다시 그리는 횟수를 초당 12번까지로 제한했습니다. 해상도는 나중에 1024²로 되돌렸습니다.",
       "result": "휴대폰에서 다시 재니 프레임 시간이 크게 줄었습니다. 가끔 튀는 프레임은 남았습니다.",
       "lesson": "",
       "section": "5.1 문제와 해결"
@@ -160,6 +168,13 @@
         "title": "AI와 일한 방식",
         "sectionPath": [
           "8. AI와 일한 방식"
+        ]
+      },
+      {
+        "key": "retro",
+        "title": "WebGPU 이식 돌아보기",
+        "sectionPath": [
+          "9. WebGPU 이식 돌아보기"
         ]
       }
     ],
@@ -238,6 +253,75 @@
             "kind": "table",
             "n": 1,
             "fp": "방문자가 하는 일|보이는 것|들리는 것"
+          }
+        ]
+      },
+      {
+        "key": "window-light",
+        "chapter": "direction",
+        "layout": "full",
+        "tab": "연출",
+        "title": {
+          "text": "2.1 노을 창빛과 커튼 그늘",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "방의 시간은 해 질 녘으로 정하고, 창으로 드는 노을빛과 모니터 화면 빛이 비슷한 몫을 갖게 했습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "2. 내가 이 공간에 있다는 기분을 주는 연출",
+          "2.1 노을 창빛과 커튼 그늘"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "무엇을 보여 줄지는 제가 고르고, 구현의 많은 부분은 AI 에이전트에 맡겼습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "고른 것|화면에 만든 것"
+          }
+        ]
+      },
+      {
+        "key": "window-mask",
+        "chapter": "direction",
+        "layout": "full",
+        "tab": "연출",
+        "title": {
+          "text": "2.2 빛과 천을 함께 움직이기",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "창틀과 커튼, 나뭇잎이 해를 가리는 모양을 창 면의 그림 한 장에 모았습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "2. 내가 이 공간에 있다는 기분을 주는 연출",
+          "2.2 빛과 천을 함께 움직이기"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "책상과 벽은 자기 자리에서 해 쪽으로 거슬러 올라가 창 면에 닿는 곳을 이 그림에서 읽습니다. 그래서 커튼이 날리면 책상과 벽의 그늘, 창 틈새 빛줄기가 함께 바뀝니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "커튼은 약 6cm 간격의 점 약 300개로 천의 움직임을 풀고, 그 움직임을 점 약 5천 개의 고운 주름에 나눠 줍니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "mermaid",
+            "n": 1,
+            "fp": "flowchart LR"
           }
         ]
       },
@@ -434,41 +518,10 @@
           "4. three.js를 걷어 내고 WebGPU로 직접 그리기",
           "4.2 결과"
         ],
-        "points": [],
-        "visuals": [
-          {
-            "kind": "table",
-            "n": 1,
-            "fp": "페이지|three.js 사용|WebGPU 직접 구현"
-          }
-        ]
-      },
-      {
-        "key": "port-review",
-        "chapter": "webgpu",
-        "layout": "full",
-        "tab": "회고",
-        "title": {
-          "text": "4.3 비용과 이점 돌아보기",
-          "verbatim": true
-        },
-        "lead": {
-          "text": "옮기는 일은 끝냈지만, 들인 비용만큼의 이점은 확인하지 못했습니다.",
-          "verbatim": true
-        },
-        "sectionPath": [
-          "4. three.js를 걷어 내고 WebGPU로 직접 그리기",
-          "4.3 비용과 이점 돌아보기"
-        ],
         "points": [
           {
             "label": "",
-            "text": "2026년 12월 21일부터 22일까지 약 30시간에 걸쳐 커밋 73개로 옮겼고, 직접 관리할 공용 렌더 코드가 약 6,300줄에서 약 17,300줄로 늘었습니다.",
-            "verbatim": true
-          },
-          {
-            "label": "",
-            "text": "코드가 작아지고 렌더 구조를 직접 제어하게 된 것은 얻은 점입니다. 프레임 시간은 전후를 비교하지 않아 나아졌는지 말할 수 없습니다.",
+            "text": "들인 비용만큼의 이점은 확인하지 못했습니다. 비용과 이점, 다음에 지킬 기준은 9장에 적었습니다.",
             "verbatim": true
           }
         ],
@@ -476,123 +529,7 @@
           {
             "kind": "table",
             "n": 1,
-            "fp": "항목|three.js 사용|WebGPU 직접 구현"
-          }
-        ]
-      },
-      {
-        "key": "port-loading",
-        "chapter": "webgpu",
-        "layout": "full",
-        "tab": "회고",
-        "title": {
-          "text": "4.3 비용과 이점 돌아보기",
-          "verbatim": true
-        },
-        "lead": {
-          "text": "이식 직전과 직후 버전을 같은 장면으로 번갈아 열어 PC와 갤럭시 A34에서 세 번씩 쟀습니다.",
-          "verbatim": true
-        },
-        "sectionPath": [
-          "4. three.js를 걷어 내고 WebGPU로 직접 그리기",
-          "4.3 비용과 이점 돌아보기"
-        ],
-        "points": [
-          {
-            "label": "",
-            "text": "당시 배포본과 비교하면 장면이 다 보이기까지 PC는 13.9초에서 4.2초로, 휴대폰은 18.8초에서 11.2초로 줄었습니다. 하지만 이 차이에는 분할 로드를 없앤 효과가 섞여 있습니다.",
-            "verbatim": true
-          },
-          {
-            "label": "",
-            "text": "분할 로드를 끈 three.js와 비교하면 PC는 4.6초에서 4.2초로 조금 줄었고, 휴대폰은 7.8초에서 11.2초로 오히려 늘었습니다.",
-            "verbatim": true
-          },
-          {
-            "label": "",
-            "text": "분할 로드 설정만 바꿔도 휴대폰에서는 이식보다 빨랐습니다. 휴대폰이 늦어진 까닭은 아직 확인하지 못했습니다.",
-            "verbatim": true
-          }
-        ],
-        "visuals": [
-          {
-            "kind": "table",
-            "n": 2,
-            "fp": "기기와 구간|당시 배포본(three.js)|분할 로드를 끈 three.js|이식 뒤"
-          }
-        ]
-      },
-      {
-        "key": "port-rules",
-        "chapter": "webgpu",
-        "layout": "full",
-        "tab": "회고",
-        "title": {
-          "text": "4.4 실패의 원인과 다음에 지킬 기준",
-          "verbatim": true
-        },
-        "lead": {
-          "text": "옮긴 것 자체보다, 이점을 재지 않고 끝까지 진행한 것이 실패였습니다.",
-          "verbatim": true
-        },
-        "sectionPath": [
-          "4. three.js를 걷어 내고 WebGPU로 직접 그리기",
-          "4.4 실패의 원인과 다음에 지킬 기준"
-        ],
-        "points": [
-          {
-            "label": "",
-            "text": "2026년 12월 16일에는 셰이더 변환이 컴파일 4.4~4.6초 가운데 약 1초뿐이라 이식을 한 번 접었습니다.",
-            "verbatim": true
-          },
-          {
-            "label": "",
-            "text": "닷새 뒤 속도 조건을 빼고 다시 시작하면서, 이점을 무엇으로 판단할지는 정하지 않았습니다.",
-            "verbatim": true
-          }
-        ],
-        "visuals": [
-          {
-            "kind": "table",
-            "n": 1,
-            "fp": "원인|다음에 지킬 기준"
-          }
-        ]
-      },
-      {
-        "key": "port-lesson",
-        "chapter": "webgpu",
-        "layout": "full",
-        "tab": "회고",
-        "title": {
-          "text": "4.5 재고 한 일과 직관으로 한 일",
-          "verbatim": true
-        },
-        "lead": {
-          "text": "같은 프로젝트에서 재고 나서 한 일과 직관으로 시작한 일의 결과가 갈렸습니다.",
-          "verbatim": true
-        },
-        "sectionPath": [
-          "4. three.js를 걷어 내고 WebGPU로 직접 그리기",
-          "4.5 재고 한 일과 직관으로 한 일"
-        ],
-        "points": [
-          {
-            "label": "",
-            "text": "AI로 작업하면서 만드는 속도는 빨라졌지만, 만드는 비용까지 무료는 아니라는 것을 깨달았습니다.",
-            "verbatim": true
-          },
-          {
-            "label": "",
-            "text": "늘어난 코드를 이해하고 확인하고 관리하는 일은 그대로 제 몫으로 남았습니다. 그래서 빨리 만들 수 있을수록 만들 이유를 먼저 재기로 했습니다.",
-            "verbatim": true
-          }
-        ],
-        "visuals": [
-          {
-            "kind": "table",
-            "n": 1,
-            "fp": "구분|재고 나서 한 일|직관으로 시작한 일"
+            "fp": "페이지|three.js 사용|WebGPU 직접 구현"
           }
         ]
       },
@@ -827,6 +764,159 @@
             "kind": "table",
             "n": 1,
             "fp": "맡긴 일|직접 정하고 확인한 일"
+          }
+        ]
+      },
+      {
+        "key": "port-review",
+        "chapter": "retro",
+        "layout": "full",
+        "tab": "회고",
+        "title": {
+          "text": "9.1 비용과 이점",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "옮기는 일은 끝냈지만, 들인 비용만큼의 이점은 확인하지 못했습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "9. WebGPU 이식 돌아보기",
+          "9.1 비용과 이점"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "2026년 12월 21일부터 22일까지 약 30시간에 걸쳐 커밋 73개로 옮겼고, 직접 관리할 공용 렌더 코드가 약 6,300줄에서 약 17,300줄로 늘었습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "코드가 작아지고 렌더 구조를 직접 제어하게 된 것은 얻은 점입니다. 프레임 시간은 전후를 비교하지 않아 나아졌는지 말할 수 없습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "항목|three.js 사용|WebGPU 직접 구현"
+          }
+        ]
+      },
+      {
+        "key": "port-loading",
+        "chapter": "retro",
+        "layout": "full",
+        "tab": "회고",
+        "title": {
+          "text": "9.1 비용과 이점",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "이식 직전과 직후 버전을 같은 장면으로 번갈아 열어 PC와 갤럭시 A34에서 세 번씩 쟀습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "9. WebGPU 이식 돌아보기",
+          "9.1 비용과 이점"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "당시 배포본과 비교하면 장면이 다 보이기까지 PC는 13.9초에서 4.2초로, 휴대폰은 18.8초에서 11.2초로 줄었습니다. 하지만 이 차이에는 분할 로드를 없앤 효과가 섞여 있습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "분할 로드를 끈 three.js와 비교하면 PC는 4.6초에서 4.2초로 조금 줄었고, 휴대폰은 7.8초에서 11.2초로 오히려 늘었습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "분할 로드 설정만 바꿔도 휴대폰에서는 이식보다 빨랐습니다. 휴대폰이 늦어진 까닭은 아직 확인하지 못했습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 2,
+            "fp": "기기와 구간|당시 배포본(three.js)|분할 로드를 끈 three.js|이식 뒤"
+          }
+        ]
+      },
+      {
+        "key": "port-rules",
+        "chapter": "retro",
+        "layout": "full",
+        "tab": "회고",
+        "title": {
+          "text": "9.2 실패의 원인과 다음에 지킬 기준",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "옮긴 것 자체보다, 이점을 재지 않고 끝까지 진행한 것이 실패였습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "9. WebGPU 이식 돌아보기",
+          "9.2 실패의 원인과 다음에 지킬 기준"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "2026년 12월 16일에는 셰이더 변환이 컴파일 4.4~4.6초 가운데 약 1초뿐이라 이식을 한 번 접었습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "닷새 뒤 속도 조건을 빼고 다시 시작하면서, 이점을 무엇으로 판단할지는 정하지 않았습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "원인|다음에 지킬 기준"
+          }
+        ]
+      },
+      {
+        "key": "port-lesson",
+        "chapter": "retro",
+        "layout": "full",
+        "tab": "회고",
+        "title": {
+          "text": "9.3 재고 한 일과 재지 않고 한 일",
+          "verbatim": true
+        },
+        "lead": {
+          "text": "같은 프로젝트에서 재고 나서 한 일과 재지 않고 시작한 일의 결과가 갈렸습니다.",
+          "verbatim": true
+        },
+        "sectionPath": [
+          "9. WebGPU 이식 돌아보기",
+          "9.3 재고 한 일과 재지 않고 한 일"
+        ],
+        "points": [
+          {
+            "label": "",
+            "text": "AI로 작업하면서 만드는 속도는 빨라졌지만, 만드는 비용까지 무료는 아니라는 것을 깨달았습니다.",
+            "verbatim": true
+          },
+          {
+            "label": "",
+            "text": "늘어난 코드를 이해하고 확인하고 관리하는 일은 그대로 제 몫으로 남았습니다. 그래서 빨리 만들 수 있을수록 만들 이유를 먼저 재기로 했습니다.",
+            "verbatim": true
+          }
+        ],
+        "visuals": [
+          {
+            "kind": "table",
+            "n": 1,
+            "fp": "구분|재고 나서 한 일|재지 않고 시작한 일"
           }
         ]
       }
