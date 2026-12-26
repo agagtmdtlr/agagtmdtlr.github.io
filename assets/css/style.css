@@ -119,7 +119,7 @@ a { color: inherit; text-underline-offset: 4px; }
 .shot-image { position: relative; }
 .shot-image img { display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover; }
 /* 그림 아래쪽을 카드 색으로 어둡게 이어 줍니다. 글은 이 어두운 곳부터 시작해서 밝은 그림 위에서도 읽힙니다 */
-.shot-image::after { content: ''; position: absolute; inset: 0 0 -1px; background: linear-gradient(#0c0b0b00 66%, #0c0b0be0 86%, #0c0b0b); }
+.shot-image::after { content: ''; position: absolute; inset: 0 0 -1px; background: linear-gradient(#0c0b0b00 70%, #0c0b0bd9 88%, #0c0b0b); }
 .shot p { position: relative; margin: -8% 0 0; padding: 0 20px 18px; }
 .shot strong { font-size: 20px; }
 .history-projects figcaption { margin-top: 8px; color: var(--soft); font-size: 14px; line-height: 1.5; }
