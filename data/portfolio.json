@@ -24,6 +24,15 @@
       ]
     },
     {
+      "name": "DirectX 11 · C++",
+      "evidence": [
+        {
+          "text": "자체 게임 엔진 SikEngine 제작 (DirectX 11, 디퍼드 렌더링, 컴포넌트 구조, ImGui 에디터)",
+          "project": ""
+        }
+      ]
+    },
+    {
       "name": "이펙트 · 파티클",
       "evidence": [
         {
@@ -45,6 +54,10 @@
       "evidence": [
         {
           "text": "펄어비스에서 파티클 오버드로우 최적화, 에셋을 저장할 때 비용을 재는 작업 흐름 제작",
+          "project": ""
+        },
+        {
+          "text": "펄어비스에서 PIX·VTune 활용",
           "project": ""
         },
         {
