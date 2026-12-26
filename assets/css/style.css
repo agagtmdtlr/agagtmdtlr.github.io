@@ -110,11 +110,17 @@ a { color: inherit; text-underline-offset: 4px; }
 .history li { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 4px 16px; padding: 18px 0; border-top: 1px solid var(--line); }
 .history h3 { font: 600 18px/1.4 var(--body); }
 .history p { margin-top: 4px; }
-.history .history-project { margin-top: 12px; }
-.history .history-project strong { margin-bottom: 0; font-size: 16px; }
-.history figure { margin: 14px 0 0; }
-.history img { width: 100%; height: auto; border-radius: 8px; }
-.history figcaption { margin-top: 8px; color: var(--soft); font-size: 14px; line-height: 1.5; }
+.history-projects { grid-column: 2; }
+.history-projects:has(figure) { grid-column: 1 / span 2; }
+.history-projects p { margin-top: 12px; }
+.history-projects strong { margin-bottom: 0; font-size: 16px; }
+.history-projects figure { margin: 18px 0 0; }
+.shot { position: relative; display: flex; align-items: flex-end; min-height: 320px; border-radius: 10px; overflow: hidden; background: var(--ink); color: #fff; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* 글 뒤에 깔리는 어두운 층. 밝은 그림 위에서도 글이 읽히도록 글이 시작되는 곳부터 충분히 어둡게 둡니다 */
+.shot p { position: relative; width: 100%; max-width: none; margin: 0; padding: 72px 20px 18px; background: linear-gradient(#20171500, #201715d9 64px); }
+.shot strong { font-size: 20px; }
+.history-projects figcaption { margin-top: 8px; color: var(--soft); font-size: 14px; line-height: 1.5; }
 
 .contact { background: var(--ink); color: #fff; padding-block: clamp(56px, 7vw, 88px); }
 .contact p { margin-top: 14px; }

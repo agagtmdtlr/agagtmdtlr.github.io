@@ -68,15 +68,18 @@
 
 첫 화면 지표는 `content/site.json`의 `metrics`입니다. 비우면 그 칸이 사라집니다.
 
-이력(`about.history`)의 항목에 `projects`를 적으면 그 아래에 프로젝트가 `{ "name": "이름", "text": "설명" }`마다 한 줄씩 나옵니다. 참고 그림도 붙일 수 있습니다. `src`와 `caption`이 모두 있어야 나옵니다. 남의 저작물이면 출처와 직접 만든 화면이 아니라는 말을 `caption`에 적습니다.
+이력(`about.history`)의 항목에 `projects`를 적으면 그 아래에 참여작이 하나씩 나옵니다. `image`는 선택입니다. `src`와 `caption`이 모두 있으면 그림이 글 뒤에 깔리고, 없으면 글만 나옵니다. 남의 저작물이면 출처와 직접 만든 화면이 아니라는 말을 `caption`에 적습니다. `position`은 그림에서 보여 줄 자리입니다.
 
 ```json
-"image": {
-  "src": "assets/images/crimson-desert-reference.webp",
-  "width": 1600,
-  "height": 900,
-  "alt": "붉은사막 게임 화면",
-  "caption": "참고 이미지: 붉은사막 게임 화면 (© Pearl Abyss Corp.). 제가 만든 화면이 아닙니다. 펄어비스의 저작물이 들어 있는 비공식 콘텐츠이며, 펄어비스가 만들거나 보증하지 않았습니다."
+{
+  "name": "붉은사막 (2026년 출시)",
+  "text": "한 일",
+  "image": {
+    "src": "assets/images/crimson-desert-reference.webp",
+    "alt": "붉은사막 게임 화면",
+    "position": "50% 30%",
+    "caption": "참고 이미지: 붉은사막 게임 화면 (© Pearl Abyss Corp.). 제가 만든 화면이 아닙니다. 펄어비스의 저작물이 들어 있는 비공식 콘텐츠이며, 펄어비스가 만들거나 보증하지 않았습니다."
+  }
 }
 ```
 
