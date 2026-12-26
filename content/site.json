@@ -25,7 +25,7 @@
     "skills": [
       { "group": "셰이더·렌더링", "items": ["HLSL", "WGSL", "WebGPU", "DirectX 11", "PBR", "디퍼드 렌더링"] },
       { "group": "이펙트", "items": ["파티클 렌더링", "파티클 에디터", "GPU 파티클 생성"] },
-      { "group": "최적화", "items": ["파티클 오버드로우 최적화", "텍스처 크기 줄이기", "PIX", "VTune"] },
+      { "group": "최적화", "items": ["파티클 오버드로우 최적화", "텍스처 크기 줄이기", "PIX"] },
       { "group": "엔진·언어", "items": ["Unity", "C#", "C++", "TypeScript"] }
     ],
     "history": [
