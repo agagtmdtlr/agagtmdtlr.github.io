@@ -62,7 +62,7 @@ function showAbout(about) {
     el('dt', {}, s.group), el('dd', {}, s.items.join(', ')),
   ]));
   document.getElementById('history').replaceChildren(...about.history.map((h) =>
-    el('li', {}, el('span', {}, h.period), el('div', {}, el('h3', {}, h.title), el('p', {}, h.detail)), historyProjects(h.projects))));
+    el('li', {}, el('span', {}, h.period), el('div', {}, el('h3', {}, h.title), [h.detail].flat().map((d) => el('p', {}, d))), historyProjects(h.projects))));
 }
 
 // 이력에 붙는 참여작입니다. 그림(src)과 출처 설명(caption)이 모두 있으면 그림을 배경으로 깔고, 없으면 글만 보여 줍니다.
