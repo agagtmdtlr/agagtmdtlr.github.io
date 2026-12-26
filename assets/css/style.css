@@ -65,9 +65,10 @@ a { color: inherit; text-underline-offset: 4px; }
 @media (min-width: 861px) {
   .hero.photo { position: relative; min-height: min(max(740px, 40vw), calc(100svh - 56px)); background: var(--ink); color: #fff; }
   .hero.photo h1 { color: var(--main); }
-  .photo .hero-stage { position: absolute; inset: 0; min-height: 0; margin: 0; }
+  /* z-index 0으로 묶어 그림 위의 어두운 층이 글(.hero-text) 위로 올라오지 않게 합니다 */
+  .photo .hero-stage { position: absolute; z-index: 0; inset: 0; min-height: 0; margin: 0; }
   .photo .hero-shot img { position: absolute; inset: 0; }
-  .photo .hero-shot::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, #201715cc, #201715b8 36%, #20171500 64%); }
+  .photo .hero-shot::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, #201715a8, #20171599 36%, #20171500 62%); }
   .photo .hero-shot figcaption { z-index: 1; }
   .photo .hero-metrics { color: var(--ink); }
   .photo .hero-metrics div { background: #fff5dff0; }
