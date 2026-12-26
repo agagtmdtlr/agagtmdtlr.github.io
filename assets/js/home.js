@@ -78,11 +78,14 @@ function historyProjects(projects) {
   }));
 }
 
-// hero.image가 있으면 그림을, 없으면 돌려 보는 3D 모델을 보여 줍니다.
+// hero.image가 있으면 그림을, 없으면 돌려 보는 3D 모델을 보여 줍니다. 그림은 넓은 화면에서 글 뒤에 깔립니다.
 function heroStage(hero) {
+  document.querySelector('.hero').classList.toggle('photo', Boolean(hero.image));
   if (!hero.image) return createViewer({ src: hero.model, poster: hero.poster, alt: hero.alt, color: 'var(--main)' });
   return el('figure', { class: 'hero-shot' },
-    el('img', { src: hero.image, alt: hero.alt ?? '', width: 1600, height: 1000 }),
+    el('picture', {},
+      hero.phoneImage && el('source', { media: '(max-width: 620px)', srcset: hero.phoneImage }),
+      el('img', { src: hero.image, alt: hero.alt ?? '', width: 1920, height: 823, fetchpriority: 'high' })),
     hero.link && el('figcaption', {}, externalLink(hero.link, 'button')));
 }
 
