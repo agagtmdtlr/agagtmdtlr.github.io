@@ -68,7 +68,7 @@
 
 첫 화면 지표는 `content/site.json`의 `metrics`입니다. 비우면 그 칸이 사라집니다.
 
-이력(`about.history`)의 항목에는 참고 그림을 붙일 수 있습니다. `src`와 `caption`이 모두 있어야 나옵니다. 남의 저작물이면 출처와 직접 만든 화면이 아니라는 말을 `caption`에 적습니다.
+이력(`about.history`)의 항목에 `projects`를 적으면 그 아래에 프로젝트가 `{ "name": "이름", "text": "설명" }`마다 한 줄씩 나옵니다. 참고 그림도 붙일 수 있습니다. `src`와 `caption`이 모두 있어야 나옵니다. 남의 저작물이면 출처와 직접 만든 화면이 아니라는 말을 `caption`에 적습니다.
 
 ```json
 "image": {
