@@ -73,7 +73,7 @@ function historyProjects(projects) {
     if (!image?.src || !image.caption) return words;
     return el('figure', {},
       el('div', { class: 'shot' },
-        el('img', { src: image.src, alt: image.alt ?? '', loading: 'lazy', style: image.position && `object-position: ${image.position}` }), words),
+        el('div', { class: 'shot-image' }, el('img', { src: image.src, alt: image.alt ?? '', loading: 'lazy', style: image.position && `object-position: ${image.position}` })), words),
       el('figcaption', {}, image.caption));
   }));
 }
