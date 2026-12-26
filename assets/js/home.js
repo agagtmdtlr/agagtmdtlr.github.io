@@ -62,7 +62,15 @@ function showAbout(about) {
     el('dt', {}, s.group), el('dd', {}, s.items.join(', ')),
   ]));
   document.getElementById('history').replaceChildren(...about.history.map((h) =>
-    el('li', {}, el('span', {}, h.period), el('div', {}, el('h3', {}, h.title), el('p', {}, h.detail)))));
+    el('li', {}, el('span', {}, h.period), el('div', {}, el('h3', {}, h.title), el('p', {}, h.detail), historyImage(h.image)))));
+}
+
+// 이력에 붙이는 참고 그림입니다. src와 caption이 모두 있을 때만 나옵니다.
+function historyImage(image) {
+  if (!image?.src || !image.caption) return null;
+  return el('figure', {},
+    el('img', { src: image.src, alt: image.alt ?? '', loading: 'lazy', width: image.width ?? 1600, height: image.height ?? 900 }),
+    el('figcaption', {}, image.caption));
 }
 
 // hero.image가 있으면 그림을, 없으면 돌려 보는 3D 모델을 보여 줍니다.

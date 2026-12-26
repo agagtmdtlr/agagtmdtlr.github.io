@@ -68,6 +68,18 @@
 
 첫 화면 지표는 `content/site.json`의 `metrics`입니다. 비우면 그 칸이 사라집니다.
 
+이력(`about.history`)의 항목에는 참고 그림을 붙일 수 있습니다. `src`와 `caption`이 모두 있어야 나옵니다. 남의 저작물이면 출처와 직접 만든 화면이 아니라는 말을 `caption`에 적습니다.
+
+```json
+"image": {
+  "src": "assets/images/crimson-desert-reference.webp",
+  "width": 1600,
+  "height": 900,
+  "alt": "붉은사막 게임 화면",
+  "caption": "참고 이미지: 붉은사막 게임 화면 (© Pearl Abyss Corp.). 제가 만든 화면이 아닙니다. 펄어비스의 저작물이 들어 있는 비공식 콘텐츠이며, 펄어비스가 만들거나 보증하지 않았습니다."
+}
+```
+
 첫 화면 큰 그림은 `content/site.json`의 `hero`입니다. `image`에 그림을 적으면 그림이, `model`에 GLB를 적으면 돌려 보는 3D 뷰어가 나옵니다. `link`는 그림 위 단추입니다. `about`의 문단은 `{ "lead": "굵은 첫 줄", "text": "설명" }`으로 적습니다.
 
 ## 3D 모델

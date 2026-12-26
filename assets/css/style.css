@@ -110,6 +110,9 @@ a { color: inherit; text-underline-offset: 4px; }
 .history li { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 4px 16px; padding: 18px 0; border-top: 1px solid var(--line); }
 .history h3 { font: 600 18px/1.4 var(--body); }
 .history p { margin-top: 4px; }
+.history figure { margin: 14px 0 0; }
+.history img { width: 100%; height: auto; border-radius: 8px; }
+.history figcaption { margin-top: 8px; color: var(--soft); font-size: 14px; line-height: 1.5; }
 
 .contact { background: var(--ink); color: #fff; padding-block: clamp(56px, 7vw, 88px); }
 .contact p { margin-top: 14px; }
