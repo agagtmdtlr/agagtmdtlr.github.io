@@ -110,11 +110,19 @@ a { color: inherit; text-underline-offset: 4px; }
 .history li { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 4px 16px; padding: 18px 0; border-top: 1px solid var(--line); }
 .history h3 { font: 600 18px/1.4 var(--body); }
 .history p { margin-top: 4px; }
-.history .history-project { margin-top: 12px; }
-.history .history-project strong { margin-bottom: 0; font-size: 16px; }
-.history figure { margin: 14px 0 0; }
-.history img { width: 100%; height: auto; border-radius: 8px; }
-.history figcaption { margin-top: 8px; color: var(--soft); font-size: 14px; line-height: 1.5; }
+.history-projects { grid-column: 2; }
+.history-projects:has(figure) { grid-column: 1 / span 2; }
+.history-projects p { margin-top: 12px; }
+.history-projects strong { margin-bottom: 0; font-size: 16px; }
+.history-projects figure { margin: 18px 0 0; }
+.shot { border-radius: 10px; overflow: hidden; background: #0c0b0b; color: #fff; }
+.shot-image { position: relative; }
+.shot-image img { display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover; }
+/* 그림 아래쪽을 카드 색으로 어둡게 이어 줍니다. 글은 이 어두운 곳부터 시작해서 밝은 그림 위에서도 읽힙니다 */
+.shot-image::after { content: ''; position: absolute; inset: 0 0 -1px; background: linear-gradient(#0c0b0b00 70%, #0c0b0bd9 88%, #0c0b0b); }
+.shot p { position: relative; margin: -8% 0 0; padding: 0 20px 18px; }
+.shot strong { font-size: 20px; }
+.history-projects figcaption { margin-top: 8px; color: var(--soft); font-size: 14px; line-height: 1.5; }
 
 .contact { background: var(--ink); color: #fff; padding-block: clamp(56px, 7vw, 88px); }
 .contact p { margin-top: 14px; }

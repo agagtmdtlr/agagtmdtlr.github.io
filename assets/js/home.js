@@ -62,16 +62,20 @@ function showAbout(about) {
     el('dt', {}, s.group), el('dd', {}, s.items.join(', ')),
   ]));
   document.getElementById('history').replaceChildren(...about.history.map((h) =>
-    el('li', {}, el('span', {}, h.period), el('div', {}, el('h3', {}, h.title), el('p', {}, h.detail),
-      (h.projects ?? []).map((p) => el('p', { class: 'history-project' }, el('strong', {}, p.name), p.text)), historyImage(h.image)))));
+    el('li', {}, el('span', {}, h.period), el('div', {}, el('h3', {}, h.title), [h.detail].flat().map((d) => el('p', {}, d))), historyProjects(h.projects))));
 }
 
-// 이력에 붙이는 참고 그림입니다. src와 caption이 모두 있을 때만 나옵니다.
-function historyImage(image) {
-  if (!image?.src || !image.caption) return null;
-  return el('figure', {},
-    el('img', { src: image.src, alt: image.alt ?? '', loading: 'lazy', width: image.width ?? 1600, height: image.height ?? 900 }),
-    el('figcaption', {}, image.caption));
+// 이력에 붙는 참여작입니다. 그림(src)과 출처 설명(caption)이 모두 있으면 그림을 배경으로 깔고, 없으면 글만 보여 줍니다.
+function historyProjects(projects) {
+  if (!projects?.length) return null;
+  return el('div', { class: 'history-projects' }, projects.map(({ name, text, image }) => {
+    const words = el('p', {}, el('strong', {}, name), text);
+    if (!image?.src || !image.caption) return words;
+    return el('figure', {},
+      el('div', { class: 'shot' },
+        el('div', { class: 'shot-image' }, el('img', { src: image.src, alt: image.alt ?? '', loading: 'lazy', style: image.position && `object-position: ${image.position}` })), words),
+      el('figcaption', {}, image.caption));
+  }));
 }
 
 // hero.image가 있으면 그림을, 없으면 돌려 보는 3D 모델을 보여 줍니다.
