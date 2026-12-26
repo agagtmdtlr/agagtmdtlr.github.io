@@ -57,6 +57,24 @@ a { color: inherit; text-underline-offset: 4px; }
 .hero-shot { position: relative; margin: 0; }
 .hero-shot img { width: 100%; height: 100%; object-fit: cover; }
 .hero-shot figcaption { position: absolute; right: 20px; bottom: 20px; }
+.hero-shot picture { display: contents; }
+/* 그림이 잘릴 때 왼쪽 벽부터 잘리고 오른쪽의 로봇과 모니터는 남습니다 */
+.photo .hero-shot img { object-position: 88% 0; }
+
+/* 넓은 화면: 그림을 첫 화면 전체에 깔고 글을 왼쪽에 얹습니다. 좁은 화면에서는 글 아래에 그림이 옵니다 */
+@media (min-width: 861px) {
+  .hero.photo { position: relative; min-height: min(max(740px, 40vw), calc(100svh - 56px)); background: var(--ink); color: #fff; }
+  .hero.photo h1 { color: var(--main); }
+  .photo .hero-stage { position: absolute; inset: 0; min-height: 0; margin: 0; }
+  .photo .hero-shot img { position: absolute; inset: 0; }
+  .photo .hero-shot::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, #201715cc, #201715b8 36%, #20171500 64%); }
+  .photo .hero-shot figcaption { z-index: 1; }
+  .photo .hero-metrics { color: var(--ink); }
+  .photo .hero-metrics div { background: #fff5dff0; }
+  .photo .button.line { color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+  .photo .button.line:hover { background: #fff; color: var(--ink); }
+  .photo .hero-text :focus-visible { outline-color: #fff; }
+}
 
 .viewer { position: relative; overflow: hidden; background: var(--stage, transparent); min-height: 0; }
 .viewer img, .viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -232,6 +250,7 @@ a { color: inherit; text-underline-offset: 4px; }
   .hero-metrics div + div { border-top: 1px solid var(--line); }
   .hero-metrics strong { font-size: 22px; }
   .hero-metrics span { display: none; }
+  .photo .hero-stage { aspect-ratio: 4/5; }
   .hero-shot figcaption { right: 14px; bottom: 14px; }
   .wide-only { display: none; }
   .arch-metrics, .arch-metrics tbody, .arch-metrics tr, .arch-metrics td { display: block; }

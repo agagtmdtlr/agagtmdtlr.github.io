@@ -10,8 +10,9 @@
     { "label": "PR 자동 검사", "value": "5단계", "context": "통과하면 자동 배포" }
   ],
   "hero": {
-    "image": "assets/images/slopblog-room.webp",
-    "alt": "해 질 녘 창가 책상에 모니터와 소품이 놓인 SlopBlog의 3D 방",
+    "image": "assets/images/slopblog-room-wide.webp",
+    "phoneImage": "assets/images/slopblog-room-phone.webp",
+    "alt": "해 질 녘 노을빛이 드는 창가, 꽃무늬 커튼 옆 책상에 모니터 두 대와 로봇이 놓인 SlopBlog의 3D 방",
     "link": { "label": "3D 방 직접 움직여 보기", "url": "https://agagtmdtlr.github.io/SlopBlog/" }
   },
   "about": {
