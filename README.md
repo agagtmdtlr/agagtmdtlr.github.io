@@ -13,6 +13,7 @@
 | 색과 글꼴 | `assets/css/style.css` 맨 위 `:root` |
 | 3D 모델(GLB) | `assets/models/` |
 | 이미지 | `assets/images/` |
+| 링크 미리보기 그림 (1200×630 JPG) | `assets/images/link-preview.jpg` |
 
 `content/site.json`의 `notice`를 빈 문자열로 바꾸면 첫 화면의 "구성 중" 안내가 사라집니다.
 
