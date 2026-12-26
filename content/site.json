@@ -31,6 +31,7 @@
     "history": [
       { "period": "2026.11 ~", "title": "SlopBlog, 개인 프로젝트", "detail": "three.js 없이 WebGPU로 그리는 3D 장면 8개를 공개했습니다." },
       { "period": "2026.07 ~", "title": "DesktopSimulation, 개인 프로젝트", "detail": "바탕화면 위에 떠서 키보드 입력에 반응하는 Unity 게임을 만들고 있습니다." },
+      { "period": "2026.02 ~ 2027.02", "title": "MSTC, SW QA", "detail": "SW QA 업무 담당" },
       { "period": "2025.04 ~ 2025.08", "title": "Unity 게임 프로젝트 4개", "detail": "플라워와 클레르 옵스퀴르 모작은 혼자, 치킨차차 모작(5명)과 던전런(11명)은 팀장으로 만들었습니다." },
       { "period": "2021.11 ~ 2023.09", "title": "펄어비스, 게임 엔진 그래픽스 파트", "detail": [
           "블랙스페이스 엔진 개발에 참여했습니다.",
