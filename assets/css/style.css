@@ -45,12 +45,12 @@ a { color: inherit; text-underline-offset: 4px; }
 .hero .headline { font: clamp(24px, 2.2vw, 32px)/1.2 var(--title); margin: 22px 0 0; max-width: none; }
 .hero .headline + p { margin-top: 12px; }
 .hero .notice { font-size: 14px; margin: 28px 0 0; }
-.hero-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 0 0 28px; max-width: 520px; }
+.hero-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 0 0 28px; max-width: 520px; }
 .hero-metrics[hidden] { display: none; }
-.hero-metrics div { background: #ffffffd9; border: 2px solid var(--ink); border-radius: 8px; padding: 10px 12px; }
+.hero-metrics div { background: #ffffffd9; border: 2px solid var(--ink); border-radius: 8px; padding: 10px; }
 .hero-metrics dt { font-size: 14px; color: var(--soft); line-height: 1.3; }
 .hero-metrics dd { margin: 2px 0 0; display: grid; }
-.hero-metrics strong { font: 26px/1.1 var(--title); font-variant-numeric: tabular-nums; }
+.hero-metrics strong { font: 24px/1.15 var(--title); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hero-metrics span { font-size: 14px; line-height: 1.35; color: var(--soft); }
 .hero-stage { align-self: stretch; min-height: 520px; margin-right: calc(-1 * max(5vw, 18px)); display: grid; }
 
